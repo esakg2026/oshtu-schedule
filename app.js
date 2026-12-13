@@ -117,7 +117,7 @@
     }
     const list = state.data ? lessonsOn(d) : [];
     const st = C.dayStatus(list);
-    if ((st.state === "after" || (st.state === "none" && new Date().getHours() >= 17)) && state.data) {
+    if ((st.state === "after" || (st.state === "none" && new Date().getHours() >= 18)) && state.data) {
       state.autoAdvanced = true;
       d = C.addDays(d, 1);
       if (C.weekdayIndex(d) === 7) d = C.addDays(d, 1);
@@ -549,7 +549,7 @@
       const up = C.upcomingStarts(state.data, settings.weekFlip, new Date(), 7)[0];
       if (up) return up.pair;
     }
-    return { n: 4, start: "12:50", lessons: [{ subject: "Аналитика больших данных", type: "лк", room: "3/303", teacher: "Матисаков Ж.К.", group: "ПИ-1-23", sub: "" }] };
+    return { n: 4, start: "13:20", lessons: [{ subject: "Аналитика больших данных", type: "лк", room: "3/303", teacher: "Матисаков Ж.К.", group: "ПИ-1-23", sub: "" }] };
   }
 
   function notifyHintText() {

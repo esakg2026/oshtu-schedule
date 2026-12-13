@@ -74,7 +74,7 @@
         if (C.weekdayIndex(d) === 7) return { d: C.addDays(d, 1), label: tr("tomorrow") };
         if (data) {
           const st = C.dayStatus(C.dayLessons(C.daysFor(data, d), d, flip));
-          if (st.state === "after" || (st.state === "none" && new Date().getHours() >= 17)) {
+          if (st.state === "after" || (st.state === "none" && new Date().getHours() >= 18)) {
             d = C.addDays(d, 1);
             if (C.weekdayIndex(d) === 7) d = C.addDays(d, 1);
             const diff = Math.round((d - C.startOfDay(new Date())) / 864e5);

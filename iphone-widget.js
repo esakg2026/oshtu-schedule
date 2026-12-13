@@ -42,7 +42,7 @@ const subDate = (d) => `${L.wds[((d.getDay() + 6) % 7) + 1]}, ${LANG === "ky" ? 
 const SITE = "https://oshtu-schedule.onrender.com";
 const API = [SITE + "/sb", "https://pzdraaxgzphxennadrlu.supabase.co"];
 const KEY = "sb_publishable_DjYWqTHsA02JavCvE3y5Eg_xVNezrf1";
-const TIMES = { 1: ["08:00", "09:20"], 2: ["09:30", "10:50"], 3: ["11:20", "12:40"], 4: ["12:50", "14:10"], 5: ["14:20", "15:40"], 6: ["15:50", "17:10"] };
+const TIMES = { 1: ["08:30", "09:50"], 2: ["10:00", "11:20"], 3: ["11:50", "13:10"], 4: ["13:20", "14:40"], 5: ["14:50", "16:10"], 6: ["16:20", "17:40"] };
 const WEEK_ANCHOR = new Date(2026, 10, 9); // неделя 9–14 ноября 2026 — «нечётная» (на сайте — верхняя)
 const C = {
   bg1: new Color("#161927"), bg2: new Color("#1E2240"),
@@ -168,7 +168,7 @@ function pickDay(data) {
   let d = startOfDay(new Date());
   if (dow(d) === 7) return addDays(d, 1);
   const list = lessonsOn(data, d).filter((p) => p.end);
-  const over = list.length ? nowMin() >= toMin(list[list.length - 1].end) : new Date().getHours() >= 17;
+  const over = list.length ? nowMin() >= toMin(list[list.length - 1].end) : new Date().getHours() >= 18;
   if (over) { d = addDays(d, 1); if (dow(d) === 7) d = addDays(d, 1); }
   return d;
 }
