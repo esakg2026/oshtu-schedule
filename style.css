@@ -1,3 +1,6 @@
+:root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); }
+/* старое Android-приложение без отступов от системных панелей */
+html.droid-edge { --sat: max(env(safe-area-inset-top, 0px), 34px); --sab: max(env(safe-area-inset-bottom, 0px), 20px); }
 :root {
   --bg: #f4f5fb;
   --surface: #ffffff;
@@ -119,7 +122,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+  padding: calc(24px + var(--sat)) 16px calc(24px + var(--sab));
 }
 .setup-card {
   width: 100%;
@@ -156,7 +159,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .main {
   max-width: 560px;
   margin: 0 auto;
-  padding: calc(8px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
+  padding: calc(8px + var(--sat)) 16px calc(96px + var(--sab));
 }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 52px; }
 .topbar-right { display: flex; align-items: center; gap: 2px; }
@@ -447,7 +450,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: calc(14px + env(safe-area-inset-bottom));
+  bottom: calc(14px + var(--sab));
   display: flex;
   align-items: center;
   gap: 6px;
@@ -484,7 +487,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- настройки ---------- */
 .sheet {
   border: 0;
-  padding: 8px 18px calc(22px + env(safe-area-inset-bottom));
+  padding: 8px 18px calc(22px + var(--sab));
   width: 100%;
   max-width: 560px;
   margin: auto auto 0;
@@ -523,7 +526,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .toast {
   position: fixed;
   left: 50%;
-  top: calc(14px + env(safe-area-inset-top));
+  top: calc(14px + var(--sat));
   transform: translate(-50%, calc(-100% - 60px));
   background: var(--text);
   color: var(--bg);
