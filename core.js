@@ -385,7 +385,7 @@
       else parts.push(`Сабакка ${minutes} мүнөт калды. ${ord[0].toUpperCase() + ord.slice(1)} башталат.`);
       parts.push(`${l.subject}${tw ? ", " + tw : ""}.`);
       if (kind !== "room" && l.room) parts.push(`Сабак ${b ? `${b}-корпустун ${r}-аудиториясында` : `${r}-аудиторияда`} өтөт.`);
-      if (kind !== "group" && l.group) parts.push(`${l.group} тобу${l.sub ? `, ${l.sub}-топчо` : ""}.`);
+      if (kind !== "group" && l.group) parts.push(`${l.group} тайпасы${l.sub ? `, ${l.sub}-топчо` : ""}.`);
       if (kind !== "teacher" && teacher) parts.push(`Сабакты ${teacher} өткөрөт.`);
       if (kind === "group" && l.sub) parts.push(`${l.sub}-топчо үчүн.`);
       return parts.join(" ");

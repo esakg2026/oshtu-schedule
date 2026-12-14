@@ -524,7 +524,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: fixed;
   left: 50%;
   top: calc(14px + env(safe-area-inset-top));
-  transform: translate(-50%, -150%);
+  transform: translate(-50%, calc(-100% - 60px));
   background: var(--text);
   color: var(--bg);
   padding: 10px 16px;
