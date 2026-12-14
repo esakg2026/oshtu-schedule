@@ -1,6 +1,6 @@
 // Service worker: приложение открывается мгновенно и работает без интернета.
 // При изменении файлов увеличь VERSION.
-const VERSION = "v10";
+const VERSION = "v11";
 const CACHE = `oshtu-shell-${VERSION}`;
 const SHELL = [
   "./",
@@ -10,6 +10,7 @@ const SHELL = [
   "i18n.js",
   "core.js",
   "app.js",
+  "support.js",
   "widget.html",
   "iphone.html",
   "privacy.html",
@@ -53,6 +54,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith(".apk") || url.pathname.startsWith("/sb/")) return;
+  // админ-панель — всегда из сети, без кэша
+  if (/\/admin(\.html|\.js)?$/.test(url.pathname)) return;
 
   const isNav = req.mode === "navigate";
   const page = url.pathname.split("/").pop();

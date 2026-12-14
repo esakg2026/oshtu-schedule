@@ -572,6 +572,7 @@
       render();
     }
     if ($("settings").open) fillSettings();
+    if (window.Support) window.Support.relabel();
   }
 
   function applyStaticTexts() {
