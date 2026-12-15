@@ -13,7 +13,7 @@ T = {
   "ru": {
     "title": "Расписание ОшТУ — пары, преподаватели и аудитории онлайн",
     "desc": "Расписание занятий ОшТУ на сегодня и неделю: группы, преподаватели, аудитории, зачёты, экзамены и ЛАЗ. Бесплатно, без интернета, Android и iPhone.",
-    "kicker": "Для студентов и преподавателей Ошского технологического университета",
+    "kicker": "Официальное приложение ОшТУ для студентов и преподавателей · одобрено ректором",
     "h1": "Расписание ОшТУ",
     "lead": "Пары на сегодня и на неделю в одном экране. Приложение берёт расписание с портала portal.oshtu.kg, сверяет его каждые 20 минут и сохраняет на телефоне, поэтому открывается мгновенно даже без интернета.",
     "open": "Открыть расписание", "apk": "Скачать для Android", "ios": "Виджет для iPhone",
@@ -43,14 +43,14 @@ T = {
       ("Как связаться с разработчиком?", "В приложении: настройки → «Помощь и чат» → «Написать разработчику». Ответ придёт в этот же чат."),
     ],
     "aboutH": "О проекте",
-    "about": "Приложение сделала компания ESA, владелец — Эркебаев Самат Адылович. Работает в браузере, как Android-приложение с виджетом и на iPhone. Интерфейс и голосовые напоминания — на русском, кыргызском и английском.",
+    "about": "Официальное приложение ОшТУ: работа одобрена ректором университета. Разработчик — компания ESA, владелец — Эркебаев Самат Адылович. Работает в браузере, как Android-приложение с виджетом и на iPhone. Интерфейс и голосовые напоминания — на русском, кыргызском и английском.",
     "privacy": "Политика конфиденциальности", "pitch": "Презентация проекта", "iphone": "Виджет для iPhone",
     "shotAlt": "Экран приложения «Расписание ОшТУ»", "langLabel": "Язык",
   },
   "ky": {
     "title": "ОшТУ жадыбалы — сабактар, окутуучулар жана аудиториялар",
     "desc": "ОшТУнун бүгүнкү жана апталык сабак жадыбалы: топтор, окутуучулар, аудиториялар, зачёттор, экзамендер жана ЛАЗ. Акысыз, интернетсиз, Android жана iPhone.",
-    "kicker": "Ош технологиялык университетинин студенттери жана окутуучулары үчүн",
+    "kicker": "ОшТУнун студенттери жана окутуучулары үчүн расмий тиркеме · ректор тарабынан жактырылган",
     "h1": "ОшТУ жадыбалы",
     "lead": "Бүгүнкү жана апталык сабактар бир экранда. Тиркеме жадыбалды portal.oshtu.kg порталынан алат, ар 20 мүнөттө салыштырат жана телефонго сактайт, ошондуктан интернетсиз да заматта ачылат.",
     "open": "Жадыбалды ачуу", "apk": "Android үчүн жүктөө", "ios": "iPhone үчүн виджет",
@@ -80,14 +80,14 @@ T = {
       ("Иштеп чыгуучу менен кантип байланышам?", "Тиркемеде: жөндөөлөр → «Жардам жана чат» → «Иштеп чыгуучуга жазуу». Жооп ушул эле чатка келет."),
     ],
     "aboutH": "Долбоор жөнүндө",
-    "about": "Тиркемени ESA компаниясы жасаган, ээси — Эркебаев Самат Адылович. Браузерде, виджети бар Android тиркемеси катары жана iPhone'до иштейт. Интерфейс жана үн менен эскертүүлөр — кыргыз, орус жана англис тилдеринде.",
+    "about": "ОшТУнун расмий тиркемеси: иши университеттин ректору тарабынан жактырылган. Иштеп чыгуучу — ESA компаниясы, ээси — Эркебаев Самат Адылович. Браузерде, виджети бар Android тиркемеси катары жана iPhone'до иштейт. Интерфейс жана үн менен эскертүүлөр — кыргыз, орус жана англис тилдеринде.",
     "privacy": "Купуялык саясаты", "pitch": "Долбоордун презентациясы", "iphone": "iPhone үчүн виджет",
     "shotAlt": "«ОшТУ жадыбалы» тиркемесинин экраны", "langLabel": "Тил",
   },
   "en": {
     "title": "OshTU Schedule — classes, teachers and rooms online",
     "desc": "Osh Technological University timetable for today and the week: groups, teachers, rooms, credits, exams and labs. Free, works offline, Android and iPhone.",
-    "kicker": "For students and teachers of Osh Technological University",
+    "kicker": "The official OshTU app for students and teachers · approved by the rector",
     "h1": "OshTU Schedule",
     "lead": "Today's and this week's classes on one screen. The app takes the timetable from portal.oshtu.kg, checks it every 20 minutes and keeps it on your phone, so it opens instantly even offline.",
     "open": "Open the schedule", "apk": "Download for Android", "ios": "iPhone widget",
@@ -117,7 +117,7 @@ T = {
       ("How do I contact the developer?", "In the app: settings → “Help & chat” → “Message the developer”. The reply comes to the same chat."),
     ],
     "aboutH": "About the project",
-    "about": "The app is made by ESA; owner — Samat Adylovich Erkebaev. It works in the browser, as an Android app with a widget, and on iPhone. The interface and voice reminders are available in Russian, Kyrgyz and English.",
+    "about": "The official OshTU app, approved by the university's rector. Developed by ESA; owner — Samat Adylovich Erkebaev. It works in the browser, as an Android app with a widget, and on iPhone. The interface and voice reminders are available in Russian, Kyrgyz and English.",
     "privacy": "Privacy policy", "pitch": "Project presentation", "iphone": "iPhone widget",
     "shotAlt": "OshTU Schedule app screen", "langLabel": "Language",
   },
@@ -173,7 +173,7 @@ footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:32
 .chips a:hover{box-shadow:0 0 0 2px var(--accent)}
 .find{width:100%;max-width:420px;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);margin:0 0 8px}
 .person{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:32px 0 48px}
-.person .ava{width:96px;height:96px;border-radius:24px;display:grid;place-items:center;font-size:36px;font-weight:800;background:var(--accent);color:var(--accent-ink)}
+.person .ava{width:160px;height:160px;border-radius:28px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
 .facts{margin:0;padding-left:20px;max-width:44em}.facts li{margin:0 0 10px}
 @media (max-width:760px){.inst{columns:1}.person{grid-template-columns:1fr}h1{font-size:40px}.lead{font-size:18px}.hero{grid-template-columns:1fr;gap:32px;padding:24px 0 48px}
 .feat,.feat:nth-of-type(even),.widget{grid-template-columns:1fr;gap:16px}.feat:nth-of-type(even) .shot{order:0}.shot{max-width:240px}}
@@ -395,9 +395,9 @@ A = {
          "factsH": "Коротко", "facts": [
            "Учится в ОшТУ: Институт инновационно-информационных технологий, направление «Прикладная информатика и анализ данных», группа ПИ-1-23.",
            "Основатель и владелец компании ESA.",
-           "Автор приложения «Расписание ОшТУ»: сайт, Android-приложение с виджетом и версия для iPhone, интерфейс на русском, кыргызском и английском. Расписание сверяется с portal.oshtu.kg каждые 20 минут.",
+           "Автор официального приложения ОшТУ «Расписание ОшТУ», одобренного ректором университета: сайт, Android-приложение с виджетом и версия для iPhone, интерфейс на русском, кыргызском и английском. Расписание сверяется с portal.oshtu.kg каждые 20 минут.",
            "Автор проекта «Аналитика ОшТУ» — панели загруженности аудиторий и корпусов университета."],
-         "projH": "Проекты", "proj": [("Расписание ОшТУ", "raspisanie-oshtu.html", "пары групп, преподавателей и аудиторий, зачёты, экзамены и ЛАЗ"), ("Презентация проекта", "pitch.html", "идея, как работает и что дальше")],
+         "projH": "Проекты", "proj": [("Расписание ОшТУ", "raspisanie-oshtu.html", "пары групп, преподавателей и аудиторий, зачёты, экзамены и ЛАЗ"), ("Презентация проекта", "pitch.html", "идея, как работает и что дальше"), ("Личный сайт", "https://erkebaev-samat-adylovich.netlify.app/", "о себе и других работах")],
          "contactH": "Связаться", "contact": "Напишите в приложении: ⚙ Настройки → «Помощь и чат» → «Написать разработчику». Ответ придёт в тот же чат."},
   "ky": {"title": "Эркебаев Самат Адылович — «ОшТУ жадыбалынын» автору",
          "desc": "Эркебаев Самат Адылович — ОшТУнун студенти, ESA компаниясынын негиздөөчүсү, ОшТУнун студенттери жана окутуучулары үчүн «ОшТУ жадыбалы» тиркемесинин автору.",
@@ -406,9 +406,9 @@ A = {
          "factsH": "Кыскача", "facts": [
            "ОшТУда окуйт: Инновациялык-маалыматтык технологиялар институту, «Колдонмо информатика жана маалыматтарды талдоо» багыты, ПИ-1-23 тобу.",
            "ESA компаниясынын негиздөөчүсү жана ээси.",
-           "«ОшТУ жадыбалы» тиркемесинин автору: сайт, виджети бар Android тиркемеси жана iPhone версиясы, интерфейс кыргыз, орус жана англис тилдеринде. Жадыбал portal.oshtu.kg менен ар 20 мүнөттө салыштырылат.",
+           "Университеттин ректору жактырган ОшТУнун расмий «ОшТУ жадыбалы» тиркемесинин автору: сайт, виджети бар Android тиркемеси жана iPhone версиясы, интерфейс кыргыз, орус жана англис тилдеринде. Жадыбал portal.oshtu.kg менен ар 20 мүнөттө салыштырылат.",
            "«ОшТУ аналитикасы» долбоорунун автору — университеттин аудиторияларынын жана корпустарынын жүктөлүшү."],
-         "projH": "Долбоорлор", "proj": [("ОшТУ жадыбалы", "oshtu-jadybaly.html", "топтордун, окутуучулардын жана аудиториялардын сабактары, зачёттор, экзамендер жана ЛАЗ"), ("Долбоордун презентациясы", "pitch.html", "идея, кантип иштейт жана мындан ары эмне")],
+         "projH": "Долбоорлор", "proj": [("ОшТУ жадыбалы", "oshtu-jadybaly.html", "топтордун, окутуучулардын жана аудиториялардын сабактары, зачёттор, экзамендер жана ЛАЗ"), ("Долбоордун презентациясы", "pitch.html", "идея, кантип иштейт жана мындан ары эмне"), ("Жеке сайт", "https://erkebaev-samat-adylovich.netlify.app/", "өзү жана башка иштери жөнүндө")],
          "contactH": "Байланышуу", "contact": "Тиркемеден жазыңыз: ⚙ Жөндөөлөр → «Жардам жана чат» → «Иштеп чыгуучуга жазуу». Жооп ошол эле чатка келет."},
   "en": {"title": "Samat Adylovich Erkebaev — author of OshTU Schedule",
          "desc": "Samat Adylovich Erkebaev (Эркебаев Самат Адылович) is an OshTU student, founder of ESA and author of the OshTU Schedule app.",
@@ -417,9 +417,9 @@ A = {
          "factsH": "In short", "facts": [
            "Studies at OshTU: Institute of Innovative Information Technologies, Applied Informatics and Data Analysis, group ПИ-1-23.",
            "Founder and owner of ESA.",
-           "Author of OshTU Schedule: website, Android app with a widget and an iPhone version, interface in Russian, Kyrgyz and English. The timetable is checked against portal.oshtu.kg every 20 minutes.",
+           "Author of OshTU Schedule, the official OshTU app approved by the university's rector: website, Android app with a widget and an iPhone version, interface in Russian, Kyrgyz and English. The timetable is checked against portal.oshtu.kg every 20 minutes.",
            "Author of OshTU Analytics, a dashboard of room and building load at the university."],
-         "projH": "Projects", "proj": [("OshTU Schedule", "oshtu-schedule.html", "group, teacher and room timetables, credits, exams and labs"), ("Project presentation", "pitch.html", "the idea, how it works and what's next")],
+         "projH": "Projects", "proj": [("OshTU Schedule", "oshtu-schedule.html", "group, teacher and room timetables, credits, exams and labs"), ("Project presentation", "pitch.html", "the idea, how it works and what's next"), ("Personal website", "https://erkebaev-samat-adylovich.netlify.app/", "about him and other work")],
          "contactH": "Contact", "contact": "Write in the app: ⚙ Settings → “Help & chat” → “Message the developer”. The reply comes to the same chat."},
 }
 
@@ -428,16 +428,16 @@ def author(lang):
     url = f"{BASE}/{AUTHOR[lang]}"
     ld = {"@context": "https://schema.org", "@type": "Person", "name": "Эркебаев Самат Адылович",
           "alternateName": ["Samat Adylovich Erkebaev", "Samat Erkebaev", "Самат Эркебаев", "Эркебаев Самат"],
-          "url": url, "jobTitle": a["role"], "description": a["desc"],
+          "url": url, "image": BASE + "/samat-erkebaev.webp", "jobTitle": a["role"], "description": a["desc"],
+          "sameAs": ["https://erkebaev-samat-adylovich.netlify.app/"],
           "worksFor": {"@type": "Organization", "name": "ESA"},
           "affiliation": {"@type": "CollegeOrUniversity", "name": "Ошский технологический университет имени М. М. Адышева", "alternateName": "ОшТУ", "url": "https://oshtu.kg"},
           "knowsLanguage": ["ky", "ru", "en"],
           "subjectOf": {"@type": "WebApplication", "name": "Расписание ОшТУ", "url": BASE + "/"}}
     facts = "".join(f"<li>{esc(f)}</li>" for f in a["facts"])
     proj = "".join(f'<li><a href="{u}">{esc(n)}</a> — {esc(d)}</li>' for n, u, d in a["proj"])
-    initials = "СЭ" if lang != "en" else "SE"
     body = f"""    <div class="person">
-      <div class="ava" aria-hidden="true">{initials}</div>
+      <img class="ava" src="samat-erkebaev.webp" alt="{esc(a["name"])}" width="160" height="160">
       <div><p class="kicker">{esc(a["role"])}</p><h1 style="font-size:40px">{esc(a["name"])}</h1><p class="lead" style="margin:0">{esc(a["lead"])}</p></div>
     </div>
     <section><h2>{esc(a["factsH"])}</h2><ul class="facts">{facts}</ul></section>

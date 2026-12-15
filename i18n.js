@@ -50,7 +50,7 @@
       "s.installApp": "Установить приложение", "s.iosHint": "<b>iPhone:</b> Safari → «Поделиться» → «На экран Домой».",
       "s.refreshNow": "Обновить расписание сейчас",
       "about": "О приложении", "about.dev": "Разработчик: компания <b>ESA</b>", "about.owner": "Владелец: Эркебаев Самат Адылович",
-      "about.note": "Неофициальное приложение. Расписание берётся с открытого раздела сайта portal.oshtu.kg и синхронизируется каждые 20 минут. Работает без интернета.",
+      "about.note": "Официальное приложение ОшТУ, одобрено ректором. Расписание берётся с портала portal.oshtu.kg и синхронизируется каждые 20 минут. Работает без интернета.",
       "about.privacy": "Политика конфиденциальности →", "about.more": "Подробнее о приложении →", "foot": "© 2026 ESA · Эркебаев Самат Адылович",
 
       "ago.just": "только что", "ago.min": "{n} мин назад", "ago.h": "{n} ч назад",
@@ -144,7 +144,7 @@
       "s.installApp": "Тиркемени орнотуу", "s.iosHint": "<b>iPhone:</b> Safari → «Бөлүшүү» → «Башкы экранга».",
       "s.refreshNow": "Жадыбалды азыр жаңылоо",
       "about": "Тиркеме жөнүндө", "about.dev": "Иштеп чыгуучу: <b>ESA</b> компаниясы", "about.owner": "Ээси: Эркебаев Самат Адылович",
-      "about.note": "Расмий эмес тиркеме. Жадыбал portal.oshtu.kg сайтынын ачык бөлүмүнөн алынат жана ар 20 мүнөттө шайкештелет. Интернетсиз да иштейт.",
+      "about.note": "ОшТУнун расмий тиркемеси, ректор тарабынан жактырылган. Жадыбал portal.oshtu.kg порталынан алынат жана ар 20 мүнөттө шайкештелет. Интернетсиз да иштейт.",
       "about.privacy": "Купуялык саясаты →", "about.more": "Тиркеме жөнүндө кененирээк →", "foot": "© 2026 ESA · Эркебаев Самат Адылович",
 
       "ago.just": "жаңы эле", "ago.min": "{n} мүн мурун", "ago.h": "{n} саат мурун",
@@ -238,7 +238,7 @@
       "s.installApp": "Install the app", "s.iosHint": "<b>iPhone:</b> Safari → “Share” → “Add to Home Screen”.",
       "s.refreshNow": "Refresh schedule now",
       "about": "About", "about.dev": "Developer: <b>ESA</b> company", "about.owner": "Owner: Samat Adylovich Erkebaev",
-      "about.note": "Unofficial app. The schedule is taken from the public section of portal.oshtu.kg and synced every 20 minutes. Works offline.",
+      "about.note": "Official OshTU app, approved by the rector. The schedule is taken from portal.oshtu.kg and synced every 20 minutes. Works offline.",
       "about.privacy": "Privacy policy →", "about.more": "More about the app →", "foot": "© 2026 ESA · Samat Adylovich Erkebaev",
 
       "ago.just": "just now", "ago.min": "{n} min ago", "ago.h": "{n} h ago",
