@@ -298,12 +298,18 @@
     const d = new Date(ts);
     return isNaN(d) ? "" : `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   }
+  // Ответы помощника: **жирный** показываем жирным (после экранирования — безопасно), «# » в начале строк убираем.
+  function fmtBody(m) {
+    const safe = esc(m.body);
+    if (m.sender === "user") return safe;
+    return safe.replace(/^#{1,6}\s+/gm, "").replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+  }
   function drawChat() {
     const box = $("chatList");
     const who = { user: tt("you"), bot: tt("bot"), admin: tt("dev") };
     const hello = `<div class="msg bot"><b>${esc(tt("bot"))}</b><p>${esc(tt("helpHello"))}</p></div>`;
     box.innerHTML = hello + history.map((m) =>
-      `<div class="msg ${m.sender}"><b>${esc(who[m.sender] || "")}<small>${fmtTime(m.at)}</small></b><p>${esc(m.body)}</p></div>`).join("");
+      `<div class="msg ${m.sender}"><b>${esc(who[m.sender] || "")}<small>${fmtTime(m.at)}</small></b><p>${fmtBody(m)}</p></div>`).join("");
     box.scrollTop = box.scrollHeight;
   }
   function drawQuick() {
