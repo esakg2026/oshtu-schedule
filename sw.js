@@ -1,6 +1,6 @@
 // Service worker: приложение открывается мгновенно и работает без интернета.
 // При изменении файлов увеличь VERSION.
-const VERSION = "v16";
+const VERSION = "v17";
 const CACHE = `oshtu-shell-${VERSION}`;
 const SHELL = [
   "./",

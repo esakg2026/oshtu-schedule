@@ -136,7 +136,10 @@
         en: "We don't collect your name, phone or other personal data. For statistics we only store a random device number and how often the app was opened. More in ⚙ → “Privacy policy”.",
       } },
   ];
-  const GREET = /^(привет|здравств|салам|саламат|hi|hello|hey)\b/i;
+  // \b не работает с кириллицей, поэтому граница слова задаётся явно
+  const GREET_RE = /^\s*(привет|здравств|здрасте|добр(ый|ое)\s+(день|вечер|утро)|салам|ассалом|ассалам|салем|кандайсыз|кандай)/i;
+  const GREET_EN = /^\s*(hi|hello|hey|good\s+(morning|afternoon|evening))\b/i;
+  const GREET = { test: (s) => GREET_RE.test(s) || GREET_EN.test(s) };
   const THANK = /(спасибо|рахмат|thank)/i;
 
   function botAnswer(q) {
