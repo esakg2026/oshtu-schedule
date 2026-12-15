@@ -1158,10 +1158,36 @@
     }, 20e3);
   }
 
+  // Ссылка из справочника групп/преподавателей: ./?k=group&g=123&n=ПИ-1-23 — сразу открыть это расписание
+  function applyDeepLink() {
+    try {
+      const p = new URLSearchParams(location.search);
+      const k = p.get("k"), id = Number(p.get("g")), name = (p.get("n") || "").trim().slice(0, 80);
+      if (!["group", "teacher", "room"].includes(k) || !(id > 0) || !name) return;
+      if (settings.mode !== k || settings.targetId !== id) {
+        const target = { mode: k, targetId: id, targetName: name };
+        if (k === "teacher") {
+          const parts = name.split(/\s+/);
+          target.targetFull = name;
+          target.targetName = parts.length >= 3 ? `${parts[0]} ${parts[1][0]}.${parts[2][0]}.` : name;
+        }
+        settings = { ...settings, ...target };
+        if (k !== "teacher") delete settings.targetFull;
+        delete settings.groupId;
+        delete settings.groupName;
+        if (!settings.semester) settings.semester = "auto";
+        saveSettings();
+      }
+      for (const key of ["k", "g", "n"]) p.delete(key);
+      history.replaceState(null, "", location.pathname + (p.toString() ? `?${p}` : "") + location.hash);
+    } catch {}
+  }
+
   function init() {
     applyTheme();
     applyStaticTexts();
     bind();
+    applyDeepLink();
     if (settings.targetId) startMain();
     else showSetup(false);
 

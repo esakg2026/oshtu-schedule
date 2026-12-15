@@ -37,6 +37,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oshtu-schedule.onrender.com/raspisanie-oshtu.html"/>
   </url>
   <url>
+    <loc>https://oshtu-schedule.onrender.com/erkebaev-samat.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oshtu-schedule.onrender.com/erkebaev-samat.html"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://oshtu-schedule.onrender.com/erkebaev-samat-ky.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oshtu-schedule.onrender.com/samat-erkebaev.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oshtu-schedule.onrender.com/erkebaev-samat.html"/>
+  </url>
+  <url>
+    <loc>https://oshtu-schedule.onrender.com/erkebaev-samat-ky.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oshtu-schedule.onrender.com/erkebaev-samat.html"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://oshtu-schedule.onrender.com/erkebaev-samat-ky.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oshtu-schedule.onrender.com/samat-erkebaev.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oshtu-schedule.onrender.com/erkebaev-samat.html"/>
+  </url>
+  <url>
+    <loc>https://oshtu-schedule.onrender.com/samat-erkebaev.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://oshtu-schedule.onrender.com/erkebaev-samat.html"/>
+    <xhtml:link rel="alternate" hreflang="ky" href="https://oshtu-schedule.onrender.com/erkebaev-samat-ky.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oshtu-schedule.onrender.com/samat-erkebaev.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oshtu-schedule.onrender.com/erkebaev-samat.html"/>
+  </url>
+  <url>
+    <loc>https://oshtu-schedule.onrender.com/gruppy-oshtu.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://oshtu-schedule.onrender.com/prepodavateli-oshtu.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://oshtu-schedule.onrender.com/iphone.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>

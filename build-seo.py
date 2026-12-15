@@ -164,11 +164,38 @@ details p{margin:0 0 16px;color:var(--muted)}
 .about p{max-width:40em;margin:0}
 footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px}
 footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:32px}
-@media (max-width:760px){h1{font-size:40px}.lead{font-size:18px}.hero{grid-template-columns:1fr;gap:32px;padding:24px 0 48px}
+.sub{color:var(--muted);max-width:40em;margin:0 0 16px}
+.inst{columns:2;column-gap:40px;padding-left:20px;margin:0 0 24px;max-width:56em}.inst li{margin:0 0 8px;break-inside:avoid}
+.dirs{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0}
+.dir h2{margin-top:40px}.dir h3{font-size:16px;color:var(--muted);margin:20px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;background:var(--surface);box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--text);font-size:14px}
+.chips a:hover{box-shadow:0 0 0 2px var(--accent)}
+.find{width:100%;max-width:420px;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);margin:0 0 8px}
+.person{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:32px 0 48px}
+.person .ava{width:96px;height:96px;border-radius:24px;display:grid;place-items:center;font-size:36px;font-weight:800;background:var(--accent);color:var(--accent-ink)}
+.facts{margin:0;padding-left:20px;max-width:44em}.facts li{margin:0 0 10px}
+@media (max-width:760px){.inst{columns:1}.person{grid-template-columns:1fr}h1{font-size:40px}.lead{font-size:18px}.hero{grid-template-columns:1fr;gap:32px;padding:24px 0 48px}
 .feat,.feat:nth-of-type(even),.widget{grid-template-columns:1fr;gap:16px}.feat:nth-of-type(even) .shot{order:0}.shot{max-width:240px}}
 """
 
 esc = lambda s: html.escape(s, quote=True)
+
+
+DATA = json.loads((pathlib.Path(__file__).parent / "seo-data.json").read_text(encoding="utf-8"))
+SKIP_FAC = {"Административно-управленческий персонал"}
+SKIP_DEP = {"Административно-управленческий персонал", "Административно-хозяйственный отдел"}
+INSTITUTES = [f["name"] for f in DATA["faculties"] if f["name"] not in SKIP_FAC]
+AUTHOR = {"ru": "erkebaev-samat.html", "ky": "erkebaev-samat-ky.html", "en": "samat-erkebaev.html"}
+DIR_GROUPS, DIR_TEACHERS = "gruppy-oshtu.html", "prepodavateli-oshtu.html"
+X = {
+  "ru": {"instH": "Институты и колледж ОшТУ", "instP": "В приложении есть расписание всех подразделений Ошского технологического университета имени М. М. Адышева:",
+         "dirG": "Расписание всех групп ОшТУ", "dirT": "Расписание преподавателей ОшТУ", "author": "Об авторе — Эркебаев Самат Адылович"},
+  "ky": {"instH": "ОшТУнун институттары жана колледжи", "instP": "Тиркемеде М. М. Адышев атындагы Ош технологиялык университетинин бардык бөлүмдөрүнүн жадыбалы бар:",
+         "dirG": "ОшТУнун бардык топторунун жадыбалы", "dirT": "ОшТУнун окутуучуларынын жадыбалы", "author": "Автор жөнүндө — Эркебаев Самат Адылович"},
+  "en": {"instH": "OshTU institutes and college", "instP": "The app covers every division of Osh Technological University named after M. M. Adyshev:",
+         "dirG": "Timetables of all OshTU groups", "dirT": "OshTU teachers' timetables", "author": "About the author — Samat Adylovich Erkebaev"},
+}
 
 
 def page(lang):
@@ -274,9 +301,17 @@ def page(lang):
       {faq}
     </section>
 
+    <section>
+      <h2>{esc(X[lang]["instH"])}</h2>
+      <p class="sub">{esc(X[lang]["instP"])}</p>
+      <ul class="inst">{"".join(f"<li>{esc(n)}</li>" for n in INSTITUTES)}</ul>
+      <p class="dirs"><a class="btn" href="{DIR_GROUPS}">{esc(X[lang]["dirG"])}</a> <a class="link" href="{DIR_TEACHERS}">{esc(X[lang]["dirT"])} →</a></p>
+    </section>
+
     <section class="about">
       <h2>{esc(t["aboutH"])}</h2>
       <p>{esc(t["about"])}</p>
+      <p style="margin-top:12px"><a href="{AUTHOR[lang]}">{esc(X[lang]["author"])} →</a></p>
     </section>
   </main>
   <footer>
@@ -284,6 +319,9 @@ def page(lang):
     <a href="./?l={lang}">{esc(t["open"])}</a>
     <a href="iphone.html">{esc(t["iphone"])}</a>
     <a href="pitch.html">{esc(t["pitch"])}</a>
+    <a href="{DIR_GROUPS}">{esc(X[lang]["dirG"])}</a>
+    <a href="{DIR_TEACHERS}">{esc(X[lang]["dirT"])}</a>
+    <a href="{AUTHOR[lang]}">Эркебаев Самат Адылович</a>
     <a href="privacy.html?l={lang}">{esc(t["privacy"])}</a>
   </footer>
 </div>
@@ -292,9 +330,192 @@ def page(lang):
 """
 
 
+# ================= общие части страниц =================
+from urllib.parse import quote
+
+def head(lang, title, desc, url, alts="", ld=None, extra=""):
+    ldtag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}" />
+  <link rel="canonical" href="{url}" />
+{alts}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Расписание ОшТУ" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:image" content="{BASE}/og-image.png" />
+  <meta property="og:locale" content="{LOCALE[lang]}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  {ldtag}
+  <style>{CSS}</style>{extra}
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="{PAGES[lang]}"><img src="icon-192.png" alt="" width="36" height="36">{"ОшТУ жадыбалы" if lang == "ky" else "OshTU Schedule" if lang == "en" else "Расписание ОшТУ"}</a>
+    <a class="btn" href="./?l={lang}">{esc(T[lang]["open"])}</a>
+  </header>
+  <main>
+"""
+
+def foot(lang):
+    t = T[lang]
+    return f"""  </main>
+  <footer>
+    <span>© 2026 ESA</span>
+    <a href="{PAGES[lang]}">{esc(T[lang]["h1"])}</a>
+    <a href="{DIR_GROUPS}">{esc(X[lang]["dirG"])}</a>
+    <a href="{DIR_TEACHERS}">{esc(X[lang]["dirT"])}</a>
+    <a href="{AUTHOR[lang]}">Эркебаев Самат Адылович</a>
+    <a href="privacy.html?l={lang}">{esc(t["privacy"])}</a>
+  </footer>
+</div>
+</body>
+</html>
+"""
+
+def hreflang(pages):
+    a = "\n".join(f'  <link rel="alternate" hreflang="{l}" href="{BASE}/{p}" />' for l, p in pages.items())
+    return a + f'\n  <link rel="alternate" hreflang="x-default" href="{BASE}/{pages["ru"]}" />'
+
+# ================= страница автора =================
+A = {
+  "ru": {"title": "Эркебаев Самат Адылович — автор «Расписания ОшТУ»",
+         "desc": "Эркебаев Самат Адылович — студент ОшТУ, основатель компании ESA и автор приложения «Расписание ОшТУ» для студентов и преподавателей университета.",
+         "name": "Эркебаев Самат Адылович", "role": "Студент ОшТУ, основатель компании ESA, разработчик",
+         "lead": "Студент Ошского технологического университета и основатель компании ESA. Сделал приложение «Расписание ОшТУ», которым пользуются студенты и преподаватели университета.",
+         "factsH": "Коротко", "facts": [
+           "Учится в ОшТУ: Институт инновационно-информационных технологий, направление «Прикладная информатика и анализ данных», группа ПИ-1-23.",
+           "Основатель и владелец компании ESA.",
+           "Автор приложения «Расписание ОшТУ»: сайт, Android-приложение с виджетом и версия для iPhone, интерфейс на русском, кыргызском и английском. Расписание сверяется с portal.oshtu.kg каждые 20 минут.",
+           "Автор проекта «Аналитика ОшТУ» — панели загруженности аудиторий и корпусов университета."],
+         "projH": "Проекты", "proj": [("Расписание ОшТУ", "raspisanie-oshtu.html", "пары групп, преподавателей и аудиторий, зачёты, экзамены и ЛАЗ"), ("Презентация проекта", "pitch.html", "идея, как работает и что дальше")],
+         "contactH": "Связаться", "contact": "Напишите в приложении: ⚙ Настройки → «Помощь и чат» → «Написать разработчику». Ответ придёт в тот же чат."},
+  "ky": {"title": "Эркебаев Самат Адылович — «ОшТУ жадыбалынын» автору",
+         "desc": "Эркебаев Самат Адылович — ОшТУнун студенти, ESA компаниясынын негиздөөчүсү, ОшТУнун студенттери жана окутуучулары үчүн «ОшТУ жадыбалы» тиркемесинин автору.",
+         "name": "Эркебаев Самат Адылович", "role": "ОшТУнун студенти, ESA компаниясынын негиздөөчүсү, иштеп чыгуучу",
+         "lead": "Ош технологиялык университетинин студенти жана ESA компаниясынын негиздөөчүсү. Университеттин студенттери жана окутуучулары колдонгон «ОшТУ жадыбалы» тиркемесин жасаган.",
+         "factsH": "Кыскача", "facts": [
+           "ОшТУда окуйт: Инновациялык-маалыматтык технологиялар институту, «Колдонмо информатика жана маалыматтарды талдоо» багыты, ПИ-1-23 тобу.",
+           "ESA компаниясынын негиздөөчүсү жана ээси.",
+           "«ОшТУ жадыбалы» тиркемесинин автору: сайт, виджети бар Android тиркемеси жана iPhone версиясы, интерфейс кыргыз, орус жана англис тилдеринде. Жадыбал portal.oshtu.kg менен ар 20 мүнөттө салыштырылат.",
+           "«ОшТУ аналитикасы» долбоорунун автору — университеттин аудиторияларынын жана корпустарынын жүктөлүшү."],
+         "projH": "Долбоорлор", "proj": [("ОшТУ жадыбалы", "oshtu-jadybaly.html", "топтордун, окутуучулардын жана аудиториялардын сабактары, зачёттор, экзамендер жана ЛАЗ"), ("Долбоордун презентациясы", "pitch.html", "идея, кантип иштейт жана мындан ары эмне")],
+         "contactH": "Байланышуу", "contact": "Тиркемеден жазыңыз: ⚙ Жөндөөлөр → «Жардам жана чат» → «Иштеп чыгуучуга жазуу». Жооп ошол эле чатка келет."},
+  "en": {"title": "Samat Adylovich Erkebaev — author of OshTU Schedule",
+         "desc": "Samat Adylovich Erkebaev (Эркебаев Самат Адылович) is an OshTU student, founder of ESA and author of the OshTU Schedule app.",
+         "name": "Samat Adylovich Erkebaev", "role": "OshTU student, founder of ESA, developer",
+         "lead": "A student of Osh Technological University and founder of the company ESA. He built OshTU Schedule, the timetable app used by the university's students and teachers.",
+         "factsH": "In short", "facts": [
+           "Studies at OshTU: Institute of Innovative Information Technologies, Applied Informatics and Data Analysis, group ПИ-1-23.",
+           "Founder and owner of ESA.",
+           "Author of OshTU Schedule: website, Android app with a widget and an iPhone version, interface in Russian, Kyrgyz and English. The timetable is checked against portal.oshtu.kg every 20 minutes.",
+           "Author of OshTU Analytics, a dashboard of room and building load at the university."],
+         "projH": "Projects", "proj": [("OshTU Schedule", "oshtu-schedule.html", "group, teacher and room timetables, credits, exams and labs"), ("Project presentation", "pitch.html", "the idea, how it works and what's next")],
+         "contactH": "Contact", "contact": "Write in the app: ⚙ Settings → “Help & chat” → “Message the developer”. The reply comes to the same chat."},
+}
+
+def author(lang):
+    a = A[lang]
+    url = f"{BASE}/{AUTHOR[lang]}"
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Эркебаев Самат Адылович",
+          "alternateName": ["Samat Adylovich Erkebaev", "Samat Erkebaev", "Самат Эркебаев", "Эркебаев Самат"],
+          "url": url, "jobTitle": a["role"], "description": a["desc"],
+          "worksFor": {"@type": "Organization", "name": "ESA"},
+          "affiliation": {"@type": "CollegeOrUniversity", "name": "Ошский технологический университет имени М. М. Адышева", "alternateName": "ОшТУ", "url": "https://oshtu.kg"},
+          "knowsLanguage": ["ky", "ru", "en"],
+          "subjectOf": {"@type": "WebApplication", "name": "Расписание ОшТУ", "url": BASE + "/"}}
+    facts = "".join(f"<li>{esc(f)}</li>" for f in a["facts"])
+    proj = "".join(f'<li><a href="{u}">{esc(n)}</a> — {esc(d)}</li>' for n, u, d in a["proj"])
+    initials = "СЭ" if lang != "en" else "SE"
+    body = f"""    <div class="person">
+      <div class="ava" aria-hidden="true">{initials}</div>
+      <div><p class="kicker">{esc(a["role"])}</p><h1 style="font-size:40px">{esc(a["name"])}</h1><p class="lead" style="margin:0">{esc(a["lead"])}</p></div>
+    </div>
+    <section><h2>{esc(a["factsH"])}</h2><ul class="facts">{facts}</ul></section>
+    <section><h2>{esc(a["projH"])}</h2><ul class="facts">{proj}</ul></section>
+    <section><h2>{esc(a["contactH"])}</h2><p class="sub">{esc(a["contact"])}</p></section>
+"""
+    return head(lang, a["title"], a["desc"], url, hreflang(AUTHOR), ld) + body + foot(lang)
+
+# ================= справочники групп и преподавателей =================
+FILTER_JS = """<script>
+document.addEventListener("input",function(e){if(e.target.id!=="find")return;var q=e.target.value.trim().toLowerCase();
+document.querySelectorAll(".chips a").forEach(function(a){a.parentNode.hidden=q&&a.textContent.toLowerCase().indexOf(q)<0;});
+document.querySelectorAll("[data-block]").forEach(function(b){b.hidden=!b.querySelector("li:not([hidden])");});});
+</script>"""
+
+def chips(items, kind):
+    return '<ul class="chips">' + "".join(
+        f'<li><a href="./?k={kind}&amp;g={i["id"]}&amp;n={quote(i["name"])}">{esc(i["name"])}</a></li>' for i in items) + "</ul>"
+
+def groups_page():
+    lang = "ru"
+    order = sorted(DATA["faculties"], key=lambda f: (f["name"] in ("Phd докторантуры аспирантуры", "Магистратура"), DATA["faculties"].index(f)))
+    blocks, total = [], 0
+    for f in order:
+        if f["name"] in SKIP_FAC: continue
+        gs = [g for g in DATA["groups"] if g["fac"] == f["id"]]
+        if not gs: continue
+        total += len(gs)
+        inner = ""
+        for c in range(1, 7):
+            cg = sorted([g for g in gs if g["course"] == c], key=lambda g: g["name"])
+            if cg: inner += f'<div data-block><h3>{c} курс · {c}-курс · Year {c}</h3>{chips(cg, "group")}</div>'
+        blocks.append(f'<section class="dir" data-block><h2>{esc(f["name"])}</h2>{inner}</section>')
+    title = "Расписание групп ОшТУ — все группы по институтам и курсам"
+    desc = f"Найдите свою группу ОшТУ и откройте расписание пар на сегодня и неделю. Все институты, колледж, магистратура и аспирантура, групп: {total}."
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": f"{BASE}/{DIR_GROUPS}", "inLanguage": "ru",
+          "isPartOf": {"@type": "WebSite", "name": "Расписание ОшТУ", "url": BASE + "/"}}
+    body = f"""    <h1 style="font-size:40px;margin-top:24px">Расписание групп ОшТУ</h1>
+    <p class="lead">Нажмите на свою группу — откроется её расписание на сегодня и неделю. <span lang="ky">Тобуңузду басыңыз — анын жадыбалы ачылат.</span> <span lang="en">Tap your group to open its timetable.</span></p>
+    <input id="find" class="find" type="search" placeholder="Поиск группы, например ПИ-1-23" aria-label="Поиск группы">
+    <p class="sub">Групп в списке: {total}. Список берётся с portal.oshtu.kg. Преподаватели: <a href="{DIR_TEACHERS}">расписание преподавателей ОшТУ</a>.</p>
+    {"".join(blocks)}
+"""
+    return head(lang, title, desc, f"{BASE}/{DIR_GROUPS}", "", ld, FILTER_JS) + body + foot(lang), total
+
+def teachers_page():
+    lang = "ru"
+    seen, blocks, total = set(), [], 0
+    for d in DATA["departments"]:
+        if d["name"] in SKIP_DEP: continue
+        ts = []
+        for t in DATA["teachers"]:
+            if t["dep"] == d["id"] and t["id"] not in seen and len(t["name"].split()) >= 2:
+                seen.add(t["id"]); ts.append(t)
+        if not ts: continue
+        ts.sort(key=lambda t: t["name"]); total += len(ts)
+        blocks.append(f'<section class="dir" data-block><h2>{esc(d["name"])}</h2>{chips(ts, "teacher")}</section>')
+    title = "Расписание преподавателей ОшТУ — поиск по фамилии"
+    desc = f"Расписание преподавателей ОшТУ на сегодня и неделю: пары, группы и аудитории. Поиск по фамилии, преподавателей в списке: {total}."
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": f"{BASE}/{DIR_TEACHERS}", "inLanguage": "ru",
+          "isPartOf": {"@type": "WebSite", "name": "Расписание ОшТУ", "url": BASE + "/"}}
+    body = f"""    <h1 style="font-size:40px;margin-top:24px">Расписание преподавателей ОшТУ</h1>
+    <p class="lead">Найдите свою фамилию — откроется ваше расписание: какие пары, у каких групп и в каких аудиториях. <span lang="ky">Фамилияңызды табыңыз — жадыбалыңыз ачылат.</span> <span lang="en">Find your name to open your timetable.</span></p>
+    <input id="find" class="find" type="search" placeholder="Поиск по фамилии" aria-label="Поиск преподавателя">
+    <p class="sub">Преподавателей в списке: {total}. Список берётся с portal.oshtu.kg. Студентам: <a href="{DIR_GROUPS}">расписание групп ОшТУ</a>.</p>
+    {"".join(blocks)}
+"""
+    return head(lang, title, desc, f"{BASE}/{DIR_TEACHERS}", "", ld, FILTER_JS) + body + foot(lang), total
+
+
 root = pathlib.Path(__file__).parent
 for lang, name in PAGES.items():
     (root / name).write_text(page(lang), encoding="utf-8", newline="\n")
+for lang, name in AUTHOR.items():
+    (root / name).write_text(author(lang), encoding="utf-8", newline="\n")
+gp, ng = groups_page(); (root / DIR_GROUPS).write_text(gp, encoding="utf-8", newline="\n")
+tp, nt = teachers_page(); (root / DIR_TEACHERS).write_text(tp, encoding="utf-8", newline="\n")
+print("groups:", ng, "teachers:", nt)
 
 # sitemap: обзорные страницы с hreflang + остальные публичные страницы
 alt_block = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{BASE}/{p}"/>' for l, p in PAGES.items())
@@ -302,6 +523,12 @@ alt_block += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{BAS
 urls = [f"  <url>\n    <loc>{BASE}/</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>"]
 for lang, p in PAGES.items():
     urls.append(f"  <url>\n    <loc>{BASE}/{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>{alt_block}\n  </url>")
+alt_a = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{BASE}/{p}"/>' for l, p in AUTHOR.items())
+alt_a += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{AUTHOR["ru"]}"/>'
+for lang, p in AUTHOR.items():
+    urls.append(f"  <url>\n    <loc>{BASE}/{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>{alt_a}\n  </url>")
+for p in [DIR_GROUPS, DIR_TEACHERS]:
+    urls.append(f"  <url>\n    <loc>{BASE}/{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>")
 for p in ["iphone.html", "pitch.html", "privacy.html"]:
     urls.append(f"  <url>\n    <loc>{BASE}/{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>")
 (root / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8", newline="\n")

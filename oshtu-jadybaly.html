@@ -68,7 +68,18 @@ details p{margin:0 0 16px;color:var(--muted)}
 .about p{max-width:40em;margin:0}
 footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px}
 footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:32px}
-@media (max-width:760px){h1{font-size:40px}.lead{font-size:18px}.hero{grid-template-columns:1fr;gap:32px;padding:24px 0 48px}
+.sub{color:var(--muted);max-width:40em;margin:0 0 16px}
+.inst{columns:2;column-gap:40px;padding-left:20px;margin:0 0 24px;max-width:56em}.inst li{margin:0 0 8px;break-inside:avoid}
+.dirs{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0}
+.dir h2{margin-top:40px}.dir h3{font-size:16px;color:var(--muted);margin:20px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;background:var(--surface);box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--text);font-size:14px}
+.chips a:hover{box-shadow:0 0 0 2px var(--accent)}
+.find{width:100%;max-width:420px;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);margin:0 0 8px}
+.person{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:32px 0 48px}
+.person .ava{width:96px;height:96px;border-radius:24px;display:grid;place-items:center;font-size:36px;font-weight:800;background:var(--accent);color:var(--accent-ink)}
+.facts{margin:0;padding-left:20px;max-width:44em}.facts li{margin:0 0 10px}
+@media (max-width:760px){.inst{columns:1}.person{grid-template-columns:1fr}h1{font-size:40px}.lead{font-size:18px}.hero{grid-template-columns:1fr;gap:32px;padding:24px 0 48px}
 .feat,.feat:nth-of-type(even),.widget{grid-template-columns:1fr;gap:16px}.feat:nth-of-type(even) .shot{order:0}.shot{max-width:240px}}
 </style>
 </head>
@@ -136,9 +147,17 @@ footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:32
 <details><summary>Иштеп чыгуучу менен кантип байланышам?</summary><p>Тиркемеде: жөндөөлөр → «Жардам жана чат» → «Иштеп чыгуучуга жазуу». Жооп ушул эле чатка келет.</p></details>
     </section>
 
+    <section>
+      <h2>ОшТУнун институттары жана колледжи</h2>
+      <p class="sub">Тиркемеде М. М. Адышев атындагы Ош технологиялык университетинин бардык бөлүмдөрүнүн жадыбалы бар:</p>
+      <ul class="inst"><li>Phd докторантуры аспирантуры</li><li>Институт архитектуры и строительства</li><li>Институт инновационно-информационных технологий</li><li>Институт международных отношений, права и образования</li><li>Институт технологии и природопользования</li><li>Институт экономики и управления</li><li>Институт энергетики и транспорта</li><li>Кыргызско- Китайский институт</li><li>Магистратура</li><li>Центр естественно-гуманитарных наук</li><li>Гуманитарно-технологический колледж (Отделение ГПиITТ)</li><li>Гуманитарно-технологический колледж (Отделение ТиТ)</li><li>Центр общественных и естественных наук (ГТК)</li></ul>
+      <p class="dirs"><a class="btn" href="gruppy-oshtu.html">ОшТУнун бардык топторунун жадыбалы</a> <a class="link" href="prepodavateli-oshtu.html">ОшТУнун окутуучуларынын жадыбалы →</a></p>
+    </section>
+
     <section class="about">
       <h2>Долбоор жөнүндө</h2>
       <p>Тиркемени ESA компаниясы жасаган, ээси — Эркебаев Самат Адылович. Браузерде, виджети бар Android тиркемеси катары жана iPhone&#x27;до иштейт. Интерфейс жана үн менен эскертүүлөр — кыргыз, орус жана англис тилдеринде.</p>
+      <p style="margin-top:12px"><a href="erkebaev-samat-ky.html">Автор жөнүндө — Эркебаев Самат Адылович →</a></p>
     </section>
   </main>
   <footer>
@@ -146,6 +165,9 @@ footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:32
     <a href="./?l=ky">Жадыбалды ачуу</a>
     <a href="iphone.html">iPhone үчүн виджет</a>
     <a href="pitch.html">Долбоордун презентациясы</a>
+    <a href="gruppy-oshtu.html">ОшТУнун бардык топторунун жадыбалы</a>
+    <a href="prepodavateli-oshtu.html">ОшТУнун окутуучуларынын жадыбалы</a>
+    <a href="erkebaev-samat-ky.html">Эркебаев Самат Адылович</a>
     <a href="privacy.html?l=ky">Купуялык саясаты</a>
   </footer>
 </div>
