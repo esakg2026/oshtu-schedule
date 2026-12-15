@@ -5,7 +5,7 @@
   "use strict";
   const C = window.Core;
   const I = window.I18N;
-  const APP_VERSION = "1.7";
+  const APP_VERSION = "1.9";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const lang = () => (I && I.lang) || "ru";
@@ -338,17 +338,103 @@
     pollT = setInterval(() => (d.open ? loadChat() : clearInterval(pollT)), 15000);
     setTimeout(() => $("chatInput").focus(), 200);
   }
+  // ---------- ИИ-помощник (Claude через функцию oshtu-ai на сервере; ключ только там) ----------
+  function aiBases() {
+    const cfg = window.APP_CONFIG || {};
+    const local = !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    const proxy = local ? "https://oshtu-schedule.onrender.com/sb" : `${location.origin}/sb`;
+    return [proxy, cfg.SUPABASE_URL].filter(Boolean);
+  }
+
+  // Открытое расписание выбранной группы/преподавателя/аудитории на 7 дней — чтобы ИИ мог ответить «какие у меня пары».
+  function scheduleContext() {
+    try {
+      const s = settings();
+      if (!s.targetId) return "";
+      const sem = s.semester && s.semester !== "auto" ? Number(s.semester) : C.autoSemester();
+      const data = store.get(`oshtu.tt.${s.mode || "group"}.${s.targetId}.${sem}`);
+      if (!data || !data.raw) return "";
+      data.kind = s.mode || "group";
+      const who = { group: "группа", teacher: "преподаватель", room: "аудитория" }[data.kind] || "группа";
+      const lines = [`Выбрано в приложении: ${who} ${s.targetFull || s.targetName || ""}`.trim()];
+      const wdn = ["", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+      for (let i = 0; i < 7; i++) {
+        const d = C.addDays(new Date(), i);
+        const wd = C.weekdayIndex(d);
+        if (wd === 7) continue;
+        const parity = C.weekType(d, s.weekFlip) === "top" ? "нечётная" : "чётная";
+        const pairs = C.dayLessons(C.daysFor(data, d), d, s.weekFlip);
+        const head = `${wdn[wd]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")} (${parity} неделя)`;
+        if (!pairs.length) { lines.push(`${head}: пар нет`); continue; }
+        lines.push(`${head}:`);
+        for (const p of pairs) {
+          for (const l of p.lessons) {
+            const type = C.TYPES[l.type] ? C.TYPES[l.type].label : "";
+            const parts = [l.subject, type, l.teacher && `преп. ${l.teacher}`, l.group && `группа ${l.group}`, l.room && `ауд. ${l.room}`, l.sub && `${l.sub} подгруппа`].filter(Boolean);
+            lines.push(`  ${p.n} пара ${p.start || ""}–${p.end || ""}: ${parts.join(", ")}`);
+          }
+        }
+      }
+      return lines.join("\n").slice(0, 3900);
+    } catch {
+      return "";
+    }
+  }
+
+  async function askAI(text) {
+    // последние сообщения до текущего вопроса (в конце history уже лежат сам вопрос и «…»)
+    const past = history.slice(-10, -2).filter((m) => m.body !== "…").map((m) => ({ role: m.sender === "user" ? "user" : "assistant", text: m.body }));
+    const n = new Date();
+    const body = JSON.stringify({
+      device: deviceId(), lang: lang(), question: text, history: past, schedule: scheduleContext(),
+      today: `${n.getDate()}.${n.getMonth() + 1}.${n.getFullYear()}`,
+    });
+    const key = (window.APP_CONFIG || {}).SUPABASE_KEY;
+    for (const base of aiBases()) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 45000);
+      try {
+        const r = await fetch(`${base}/functions/v1/oshtu-ai`, {
+          method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body, signal: ctrl.signal, cache: "no-store",
+        });
+        if (r.status >= 500) continue;
+        return await r.json();
+      } catch {
+        /* следующий путь */
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    return null;
+  }
+
   async function sendChat(text) {
     text = String(text || "").trim();
     if (!text) return;
     if (!navigator.onLine) { toast(tt("offline")); return; }
-    const answer = toDev ? null : botAnswer(text);
     const now = new Date().toISOString();
     history.push({ sender: "user", body: text, at: now });
-    history.push({ sender: "bot", body: toDev ? tt("devSent") : answer || tt("unknown"), at: now });
-    drawChat();
     $("chatInput").value = "";
-    act(toDev ? "chat_dev" : answer ? "chat_bot" : "chat_unknown");
+
+    let answer = null;
+    if (toDev) {
+      history.push({ sender: "bot", body: tt("devSent"), at: now });
+      drawChat();
+    } else {
+      const typing = { sender: "bot", body: "…", at: now };
+      history.push(typing);
+      drawChat();
+      $("chatForm").querySelector("button").disabled = true;
+      const r = await askAI(text);
+      $("chatForm").querySelector("button").disabled = false;
+      const aiText = r && typeof r.answer === "string" && r.answer.trim() ? r.answer.trim() : null;
+      answer = aiText || botAnswer(text);
+      typing.body = answer || tt("unknown");
+      typing.at = new Date().toISOString();
+      drawChat();
+      act(r && r.ai ? "chat_ai" : answer ? "chat_bot" : "chat_unknown");
+    }
+    if (toDev) act("chat_dev");
     try {
       await C.rpc("oshtu_chat_send", { p_device: deviceId(), p_text: text, p_bot: answer, p_to_admin: toDev });
     } catch {

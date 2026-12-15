@@ -22,7 +22,7 @@
     notify_style: "Напоминания: стиль", notify_test: "Проверка напоминания", week_flip: "Чётная/нечётная неделя", semester: "Семестр",
     theme: "Тема", refresh: "Обновить расписание", widget_copy: "Ссылка на веб-виджет", apk_download: "Скачали APK", ios_widget: "Виджет iPhone",
     pwa_install: "Установка сайта", setup_done: "Выбрали расписание", rate_auto: "Окно отзыва (само)", rate_open: "Окно отзыва (из настроек)",
-    qr_scan: "Пришли по QR-коду", chat_open: "Открыли чат", chat_bot: "Вопрос помощнику", chat_unknown: "Помощник не знал ответа", chat_dev: "Написали разработчику",
+    qr_scan: "Пришли по QR-коду", chat_open: "Открыли чат", chat_bot: "Ответ из готовой базы", chat_ai: "Ответ ИИ-помощника", chat_unknown: "Помощник не знал ответа", chat_dev: "Написали разработчику",
   };
   const MODE_SHORT = { group: "группа", teacher: "преподаватель", room: "аудитория" };
 
@@ -141,6 +141,7 @@
       ["Открытий всего", s.opens_total, `сегодня: ${num(s.opens_today)}`],
       ["Средняя оценка", s.feedback_avg != null ? `${s.feedback_avg} ★` : "—", `отзывов: ${num(s.feedback_count)}`],
       ["Чаты", s.chats, `ждут ответа: ${num(s.chat_needs_reply)}`],
+      ...(s.ai ? [["Вопросы к ИИ (30 дней)", s.ai.last_30d, `сегодня: ${num(s.ai.today)} · ≈ $${((s.ai.in_30d * 4 + s.ai.out_30d * 20) / 1e6).toFixed(2)} за 30 дней`]] : []),
     ];
     $("kpis").innerHTML = tiles.map(([a, b, c]) => `<div class="tile"><small>${esc(a)}</small><b>${typeof b === "number" ? num(b) : esc(b)}</b><span>${esc(c)}</span></div>`).join("");
     chart(s.daily || []);
@@ -220,6 +221,7 @@
     if (!token) return;
     try {
       const s = await call("oshtu_admin_app_stats", {});
+      try { s.ai = await call("oshtu_admin_ai_stats", {}); } catch { s.ai = null; }
       renderOverview(s);
       if (tab === "feedback") renderFeedback(await call("oshtu_admin_feedback", {}));
       if (tab === "chats") {
