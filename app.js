@@ -577,12 +577,14 @@
 
   function applyStaticTexts() {
     I.apply();
-    document.title = t("app.title");
+    document.title = t("app.docTitle");
     document.querySelectorAll("#sNotify button[data-v]").forEach((b) => {
       if (b.dataset.v !== "0") b.textContent = t("nMin", { n: b.dataset.v });
     });
     document.querySelectorAll("#setupLang button, #sLang button").forEach((b) => b.classList.toggle("active", b.dataset.v === I.lang));
     $("privacyLink").href = `privacy.html?l=${I.lang}`;
+    const aboutPage = { ru: "raspisanie-oshtu.html", ky: "oshtu-jadybaly.html", en: "oshtu-schedule.html" }[I.lang] || "raspisanie-oshtu.html";
+    for (const id of ["aboutLink", "setupAbout"]) if ($(id)) $(id).href = aboutPage;
     const isI = isIOS();
     $("apkBannerText").textContent = isI ? t("apk.iosSub") : t("apk.sub");
     $("apkBannerBtn").textContent = isI ? t("apk.iosBtn") : t("apk.btn");

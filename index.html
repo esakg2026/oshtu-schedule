@@ -3,9 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Расписание ОшТУ</title>
+  <title>Расписание ОшТУ — пары на сегодня и неделю</title>
   <meta name="author" content="ESA — Эркебаев Самат Адылович" />
-  <meta name="description" content="Расписание занятий ОшТУ: сегодня, завтра, неделя. Работает офлайн. Русский, кыргызча, English." />
+  <meta name="description" content="Расписание ОшТУ онлайн: пары группы, преподавателя и аудитории на сегодня и неделю, зачёты, экзамены, ЛАЗ. Бесплатно, работает без интернета." />
+  <link rel="canonical" href="https://oshtu-schedule.onrender.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Расписание ОшТУ" />
+  <meta property="og:title" content="Расписание ОшТУ — пары на сегодня и неделю" />
+  <meta property="og:description" content="Пары группы, преподавателя и аудитории, зачёты и экзамены ОшТУ. Бесплатно, без интернета, Android и iPhone." />
+  <meta property="og:url" content="https://oshtu-schedule.onrender.com/" />
+  <meta property="og:image" content="https://oshtu-schedule.onrender.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Расписание ОшТУ", "alternateName": ["ОшТУ жадыбалы", "OshTU Schedule", "Расписание занятий ОшТУ"], "url": "https://oshtu-schedule.onrender.com/", "description": "Расписание занятий Ошского технологического университета: группы, преподаватели, аудитории, зачёты, экзамены и ЛАЗ.", "inLanguage": ["ru", "ky", "en"], "applicationCategory": "EducationalApplication", "operatingSystem": "Android, iOS, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KGS"}, "image": "https://oshtu-schedule.onrender.com/og-image.png", "author": {"@type": "Organization", "name": "ESA"}}</script>
   <meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0f17" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -48,6 +60,7 @@
       <img src="icon.svg" alt="" class="setup-logo" width="64" height="64" />
       <h1 data-i18n="app.title">Расписание ОшТУ</h1>
       <p class="muted" data-i18n="setup.lead">Для студентов, преподавателей и всех, кому нужно расписание аудиторий. Выбери один раз — дальше приложение само покажет пары на сегодня.</p>
+      <p class="muted" style="margin-top:-12px"><a class="link" id="setupAbout" href="raspisanie-oshtu.html" data-i18n="about.more">Подробнее о приложении →</a></p>
 
       <div class="seg mode-seg" id="modeSeg">
         <button data-mode="group" class="active" data-i18n="mode.group">Студент</button>
@@ -303,6 +316,7 @@
       <div class="set-sub" data-i18n-html="about.dev">Разработчик: компания <b>ESA</b></div>
       <div class="set-sub" data-i18n="about.owner">Владелец: Эркебаев Самат Адылович</div>
       <div class="set-hint" data-i18n="about.note">Неофициальное приложение. Расписание берётся с открытого раздела сайта portal.oshtu.kg и синхронизируется каждые 20 минут. Работает без интернета.</div>
+      <a class="link" id="aboutLink" href="raspisanie-oshtu.html" data-i18n="about.more">Подробнее о приложении →</a>
       <a class="link" id="privacyLink" href="privacy.html" data-i18n="about.privacy">Политика конфиденциальности →</a>
     </div>
 

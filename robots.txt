@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /adminesa.html
+Disallow: /adminesa.js
+Disallow: /sb/
+
+Sitemap: https://oshtu-schedule.onrender.com/sitemap.xml

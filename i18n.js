@@ -7,7 +7,7 @@
 
   const D = {
     ru: {
-      "app.title": "Расписание ОшТУ",
+      "app.title": "Расписание ОшТУ", "app.docTitle": "Расписание ОшТУ — пары на сегодня и неделю",
       "setup.lead": "Для студентов, преподавателей и всех, кому нужно расписание аудиторий. Выбери один раз — дальше приложение само покажет пары на сегодня.",
       "mode.group": "Студент", "mode.teacher": "Преподаватель", "mode.room": "Аудитория",
       "f.semester": "Семестр", "f.faculty": "Факультет / Институт", "f.course": "Курс", "f.chooseCourse": "Выбери курс",
@@ -51,7 +51,7 @@
       "s.refreshNow": "Обновить расписание сейчас",
       "about": "О приложении", "about.dev": "Разработчик: компания <b>ESA</b>", "about.owner": "Владелец: Эркебаев Самат Адылович",
       "about.note": "Неофициальное приложение. Расписание берётся с открытого раздела сайта portal.oshtu.kg и синхронизируется каждые 20 минут. Работает без интернета.",
-      "about.privacy": "Политика конфиденциальности →", "foot": "© 2026 ESA · Эркебаев Самат Адылович",
+      "about.privacy": "Политика конфиденциальности →", "about.more": "Подробнее о приложении →", "foot": "© 2026 ESA · Эркебаев Самат Адылович",
 
       "ago.just": "только что", "ago.min": "{n} мин назад", "ago.h": "{n} ч назад",
       "toast.weekChanged": "Расписание этой недели изменилось на сайте ОшТУ",
@@ -101,7 +101,7 @@
     },
 
     ky: {
-      "app.title": "ОшТУ жадыбалы",
+      "app.title": "ОшТУ жадыбалы", "app.docTitle": "ОшТУ жадыбалы — бүгүнкү жана апталык сабактар",
       "setup.lead": "Студенттер, окутуучулар жана аудиториялардын жадыбалы керек болгондордун баары үчүн. Бир жолу тандаңыз — андан ары тиркеме бүгүнкү сабактарды өзү көрсөтөт.",
       "mode.group": "Студент", "mode.teacher": "Окутуучу", "mode.room": "Аудитория",
       "f.semester": "Семестр", "f.faculty": "Факультет / Институт", "f.course": "Курс", "f.chooseCourse": "Курсту тандаңыз",
@@ -145,7 +145,7 @@
       "s.refreshNow": "Жадыбалды азыр жаңылоо",
       "about": "Тиркеме жөнүндө", "about.dev": "Иштеп чыгуучу: <b>ESA</b> компаниясы", "about.owner": "Ээси: Эркебаев Самат Адылович",
       "about.note": "Расмий эмес тиркеме. Жадыбал portal.oshtu.kg сайтынын ачык бөлүмүнөн алынат жана ар 20 мүнөттө шайкештелет. Интернетсиз да иштейт.",
-      "about.privacy": "Купуялык саясаты →", "foot": "© 2026 ESA · Эркебаев Самат Адылович",
+      "about.privacy": "Купуялык саясаты →", "about.more": "Тиркеме жөнүндө кененирээк →", "foot": "© 2026 ESA · Эркебаев Самат Адылович",
 
       "ago.just": "жаңы эле", "ago.min": "{n} мүн мурун", "ago.h": "{n} саат мурун",
       "toast.weekChanged": "Бул аптанын жадыбалы ОшТУнун сайтында өзгөрдү",
@@ -195,7 +195,7 @@
     },
 
     en: {
-      "app.title": "OshTU Schedule",
+      "app.title": "OshTU Schedule", "app.docTitle": "OshTU Schedule — today's and this week's classes",
       "setup.lead": "For students, teachers and anyone who needs a room timetable. Choose once — after that the app shows today's classes by itself.",
       "mode.group": "Student", "mode.teacher": "Teacher", "mode.room": "Room",
       "f.semester": "Semester", "f.faculty": "Faculty / Institute", "f.course": "Year", "f.chooseCourse": "Choose year",
@@ -239,7 +239,7 @@
       "s.refreshNow": "Refresh schedule now",
       "about": "About", "about.dev": "Developer: <b>ESA</b> company", "about.owner": "Owner: Samat Adylovich Erkebaev",
       "about.note": "Unofficial app. The schedule is taken from the public section of portal.oshtu.kg and synced every 20 minutes. Works offline.",
-      "about.privacy": "Privacy policy →", "foot": "© 2026 ESA · Samat Adylovich Erkebaev",
+      "about.privacy": "Privacy policy →", "about.more": "More about the app →", "foot": "© 2026 ESA · Samat Adylovich Erkebaev",
 
       "ago.just": "just now", "ago.min": "{n} min ago", "ago.h": "{n} h ago",
       "toast.weekChanged": "This week's schedule has changed on the OshTU site",
