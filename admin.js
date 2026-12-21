@@ -22,7 +22,7 @@
     notify_style: "Напоминания: стиль", notify_test: "Проверка напоминания", week_flip: "Чётная/нечётная неделя", semester: "Семестр",
     theme: "Тема", refresh: "Обновить расписание", widget_copy: "Ссылка на веб-виджет", apk_download: "Скачали APK", ios_widget: "Виджет iPhone",
     pwa_install: "Установка сайта", setup_done: "Выбрали расписание", rate_auto: "Окно отзыва (само)", rate_open: "Окно отзыва (из настроек)",
-    qr_scan: "Пришли по QR-коду", chat_open: "Открыли чат", chat_bot: "Ответ из готовой базы", chat_ai: "Ответ ИИ-помощника", study_open: "Открыли «Учёбу»", study_text: "Учёба: вопрос", study_image: "Учёба: картинка", study_doc: "Учёба: документ", study_voice: "Учёба: разговор", chat_unknown: "Помощник не знал ответа", chat_dev: "Написали разработчику",
+    qr_scan: "Пришли по QR-коду", chat_open: "Открыли чат", chat_bot: "Ответ из готовой базы", chat_ai: "Ответ ИИ-помощника", study_open: "Открыли «Учёбу»", snow_shake: "Снег: встряхнули телефон", snow_button: "Снег: кнопка", study_text: "Учёба: вопрос", study_image: "Учёба: картинка", study_doc: "Учёба: документ", study_voice: "Учёба: разговор", chat_unknown: "Помощник не знал ответа", chat_dev: "Написали разработчику",
   };
   const MODE_SHORT = { group: "группа", teacher: "преподаватель", room: "аудитория" };
 
