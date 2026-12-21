@@ -1,6 +1,6 @@
 // Service worker: приложение открывается мгновенно и работает без интернета.
 // При изменении файлов увеличь VERSION.
-const VERSION = "v18";
+const VERSION = "v20";
 const CACHE = `oshtu-shell-${VERSION}`;
 const SHELL = [
   "./",
@@ -10,7 +10,13 @@ const SHELL = [
   "i18n.js",
   "core.js",
   "app.js",
+  "kiosk.js",
   "support.js",
+  "buddy.js",
+  "buddy.css",
+  "study.js",
+  "newyear.js",
+  "newyear.css",
   "widget.html",
   "iphone.html",
   "privacy.html",

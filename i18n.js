@@ -1,14 +1,15 @@
-// Три языка интерфейса: русский (ru), кыргызский (ky), английский (en).
+// Шесть языков интерфейса: русский, кыргызский, английский, турецкий, китайский, корейский.
 // Названия предметов, групп и преподавателей приходят с сайта ОшТУ и не переводятся.
 (function () {
   "use strict";
 
-  const LANGS = ["ru", "ky", "en"];
+  const LANGS = ["ru", "ky", "en", "tr", "zh", "ko"];
 
   const D = {
     ru: {
-      "app.title": "Расписание ОшТУ", "app.docTitle": "Расписание ОшТУ — пары на сегодня и неделю",
+      "app.title": "Расписание ОшТУ", "app.docTitle": "Расписание ОшТУ | ОшТУ жадыбалы — пары на сегодня",
       "setup.lead": "Для студентов, преподавателей и всех, кому нужно расписание аудиторий. Выбери один раз — дальше приложение само покажет пары на сегодня.",
+      "kiosk.qrTitle": "Открой в телефоне", "kiosk.qrText": "Наведи камеру на код. Расписание всегда будет с тобой: бесплатно и без интернета.", "kiosk.qrTarget": "{n} — в телефон", "kiosk.qrTargetText": "Наведи камеру на код, и это расписание сразу откроется в телефоне.", "kiosk.home": "В начало", "kiosk.all": "Все", "kiosk.still": "Вы ещё здесь?", "kiosk.stillText": "Экран вернётся к началу", "kiosk.continue": "Продолжить",
       "mode.group": "Студент", "mode.teacher": "Преподаватель", "mode.room": "Аудитория",
       "f.semester": "Семестр", "f.faculty": "Факультет / Институт", "f.course": "Курс", "f.chooseCourse": "Выбери курс",
       "course.n": "{n} курс", "f.group": "Группа", "f.facCourseFirst": "Сначала факультет и курс",
@@ -101,8 +102,9 @@
     },
 
     ky: {
-      "app.title": "ОшТУ жадыбалы", "app.docTitle": "ОшТУ жадыбалы — бүгүнкү жана апталык сабактар",
+      "app.title": "ОшТУ жадыбалы", "app.docTitle": "ОшТУ жадыбалы | Расписание ОшТУ — бүгүнкү сабактар",
       "setup.lead": "Студенттер, окутуучулар жана аудиториялардын жадыбалы керек болгондордун баары үчүн. Бир жолу тандаңыз — андан ары тиркеме бүгүнкү сабактарды өзү көрсөтөт.",
+      "kiosk.qrTitle": "Телефондон ач", "kiosk.qrText": "Камераны кодго кармаңыз. Жадыбал дайым жаныңызда: акысыз жана интернетсиз.", "kiosk.qrTarget": "{n} — телефонго", "kiosk.qrTargetText": "Камераны кодго кармаңыз, ушул жадыбал дароо телефондо ачылат.", "kiosk.home": "Башына", "kiosk.all": "Баары", "kiosk.still": "Сиз дагы эле ушул жердесизби?", "kiosk.stillText": "Экран башына кайтат", "kiosk.continue": "Улантуу",
       "mode.group": "Студент", "mode.teacher": "Окутуучу", "mode.room": "Аудитория",
       "f.semester": "Семестр", "f.faculty": "Факультет / Институт", "f.course": "Курс", "f.chooseCourse": "Курсту тандаңыз",
       "course.n": "{n}-курс", "f.group": "Тайпа", "f.facCourseFirst": "Адегенде факультет жана курс",
@@ -197,6 +199,7 @@
     en: {
       "app.title": "OshTU Schedule", "app.docTitle": "OshTU Schedule — today's and this week's classes",
       "setup.lead": "For students, teachers and anyone who needs a room timetable. Choose once — after that the app shows today's classes by itself.",
+      "kiosk.qrTitle": "Open on your phone", "kiosk.qrText": "Point your camera at the code. The schedule stays with you: free, works offline.", "kiosk.qrTarget": "{n} on your phone", "kiosk.qrTargetText": "Point your camera at the code and this schedule opens on your phone.", "kiosk.home": "Start over", "kiosk.all": "All", "kiosk.still": "Are you still here?", "kiosk.stillText": "The screen will go back to the start", "kiosk.continue": "Continue",
       "mode.group": "Student", "mode.teacher": "Teacher", "mode.room": "Room",
       "f.semester": "Semester", "f.faculty": "Faculty / Institute", "f.course": "Year", "f.chooseCourse": "Choose year",
       "course.n": "Year {n}", "f.group": "Group", "f.facCourseFirst": "Choose faculty and year first",
@@ -289,6 +292,291 @@
     },
   };
 
+  // ---------- türkçe ----------
+  D.tr = {
+    "app.title": "OshTU Ders Programı", "app.docTitle": "OshTU Ders Programı — bugünün ve haftanın dersleri",
+    "setup.lead": "Öğrenciler, öğretim görevlileri ve derslik programına ihtiyaç duyan herkes için. Bir kez seç, uygulama bugünün derslerini kendisi göstersin.",
+    "kiosk.qrTitle": "Telefonunda aç", "kiosk.qrText": "Kamerayı koda tut. Program hep yanında olsun: ücretsiz ve internetsiz çalışır.", "kiosk.qrTarget": "{n} telefonunda", "kiosk.qrTargetText": "Kamerayı koda tut, bu program hemen telefonunda açılsın.", "kiosk.home": "Başa dön", "kiosk.all": "Tümü", "kiosk.still": "Hâlâ burada mısınız?", "kiosk.stillText": "Ekran başa dönecek", "kiosk.continue": "Devam et",
+    "mode.group": "Öğrenci", "mode.teacher": "Öğretmen", "mode.room": "Derslik",
+    "f.semester": "Dönem", "f.faculty": "Fakülte / Enstitü", "f.course": "Sınıf", "f.chooseCourse": "Sınıf seç",
+    "course.n": "{n}. sınıf", "f.group": "Grup", "f.facCourseFirst": "Önce fakülte ve sınıf seç",
+    "f.dept": "Bölüm / Enstitü", "f.teacher": "Öğretim görevlisi", "f.search": "Soyadına göre ara…",
+    "f.deptFirst": "Önce bölüm seç", "f.building": "Bina", "f.room": "Derslik", "f.buildingFirst": "Önce bina seç",
+    "loading": "Yükleniyor…", "loadError": "Yükleme hatası", "done": "Tamam", "cancel": "İptal",
+    "choose.faculty": "Fakülte seç", "choose.group": "Grup seç", "choose.dept": "Bölüm seç",
+    "choose.teacher": "Öğretim görevlisi seç ({n})", "choose.nobody": "Kimse bulunamadı", "choose.building": "Bina seç",
+    "choose.room": "Derslik seç", "building.n": "Bina {n}", "sem.autoNow": "Otomatik (şimdi {s})",
+    "err.groups": "Grup listesi yüklenemedi. İnterneti kontrol edip tekrar dene.",
+    "err.teachers": "Öğretim görevlisi listesi yüklenemedi. İnterneti kontrol et.",
+    "err.rooms": "Derslik listesi yüklenemedi. İnterneti kontrol et.",
+    "err.noServer": "Sunucuya bağlanılamıyor. İlk kurulum için internete bağlan.",
+    "aria.change": "Değiştir", "aria.refresh": "Yenile", "aria.settings": "Ayarlar", "aria.hide": "Gizle",
+    "aria.close": "Kapat", "aria.back": "Geri", "aria.forward": "İleri", "aria.days": "Haftanın günleri",
+    "install.title": "Uygulamayı yükle", "install.sub": "Ana ekranda simge ve internetsiz kullanım", "install.btn": "Yükle",
+    "apk.title": "Ana ekran widget'ı", "apk.sub": "Widget'lı Android uygulamasını indir", "apk.btn": "İndir",
+    "apk.iosSub": "Dersler iPhone ana ekranında", "apk.iosBtn": "Ayarla",
+    "today": "Bugün", "tomorrow": "Yarın", "yesterday": "Dün", "dayAfter": "Öbür gün",
+    "inDays": "{n} gün sonra", "inDaysFull": "{n} {w} sonra", "daysAgo": "{n} gün önce", "toToday": "Bugüne dön",
+    "sec.classes": "Dersler", "sec.exams": "Sınavlar", "sec.laz": "LAZ",
+    "view.day": "Gün", "view.week": "Hafta",
+    "settings": "Ayarlar", "change": "Değiştir",
+    "s.notify": "🔔 Ders öncesi hatırlatma", "off": "Kapalı", "nMin": "{n} dk",
+    "s.how": "Hatırlatma türü", "style.simple": "Basit", "style.melody": "Normal", "style.voice": "Sesli",
+    "s.test": "▶︎ Hatırlatmayı dene", "s.week": "Şu an hangi hafta", "week.top": "Tek", "week.bottom": "Çift",
+    "s.weekHint": "OshTU sitesinde hücre bir çizgiyle bölünür: üstte tek hafta, altta çift hafta. Haftalar otomatik değişir.",
+    "s.semester": "Dönem", "auto": "Otomatik", "sem.autumn": "Güz", "sem.spring": "Bahar",
+    "s.theme": "Tema", "theme.light": "Açık", "theme.dark": "Koyu", "s.lang": "Dil",
+    "s.widget": "Ana ekran widget'ı",
+    "s.apkHint": "<b>Android:</b> uygulamayı indir, içinde ‹ › düğmeli gerçek bir “Bugünün dersleri” widget'ı var. Kurduktan sonra uygulamayı aç, grubunu (veya öğretim görevlisini, dersliği) seç, sonra ekranda boş bir yere uzun bas → <b>Widget'lar</b> → “Расписание ОшТУ”.",
+    "s.apkBtn": "Android uygulamasını indir (APK)",
+    "s.apkNote": "Telefon tarayıcıdan yükleme izni ister, Chrome için izin ver.",
+    "s.iosText": "<b>iPhone:</b> ücretsiz Scriptable uygulamasıyla ana ekran ve kilit ekranı widget'ı. Kurulum 1 dakika.",
+    "s.iosBtn": "iPhone widget'ını ayarla",
+    "s.appWidget": "Ana ekranda boş bir yere uzun bas → <b>Widget'lar</b> → “Расписание ОшТУ” → ekrana sürükle. Widget'ta: ‹ › başka gün, başlığa dokun: bugüne dön, “updated” satırına dokun: yenile.",
+    "s.appWidgetIos": "Ekranda boş bir yere uzun bas → <b>Düzenle</b> → <b>Widget Ekle</b> → “Расписание ОшТУ”. Kilit ekranında da olur. Widget'ta ‹ › başka gün (iOS 17+).",
+    "s.webWidget": "Web widget'ı (iPhone ve diğer uygulamalar için)", "copy": "Kopyala", "s.openWidget": "Web widget'ını aç →",
+    "s.installApp": "Uygulamayı yükle", "s.iosHint": "<b>iPhone:</b> Safari → “Paylaş” → “Ana Ekrana Ekle”.",
+    "s.refreshNow": "Programı şimdi yenile",
+    "about": "Uygulama hakkında", "about.dev": "Geliştirici: <b>ESA</b> şirketi", "about.owner": "Sahibi: Samat Adylovich Erkebaev",
+    "about.note": "OshTU'nun resmî uygulaması, rektör tarafından onaylandı. Program portal.oshtu.kg sitesinden alınır ve 20 dakikada bir güncellenir. İnternetsiz çalışır.",
+    "about.privacy": "Gizlilik politikası →", "about.more": "Uygulama hakkında daha fazla →", "foot": "© 2026 ESA · Samat Adylovich Erkebaev",
+    "ago.just": "az önce", "ago.min": "{n} dk önce", "ago.h": "{n} saat önce",
+    "toast.weekChanged": "Bu haftanın programı OshTU sitesinde değişti",
+    "toast.nextWeek": "Gelecek haftanın programı yayımlandı", "toast.updated": "Program güncellendi",
+    "toast.stale": "OshTU sitesine ulaşılamıyor, kayıtlı kopya gösteriliyor", "toast.actual": "Program güncel",
+    "toast.failed": "Güncellenemedi, kayıtlı kopya gösteriliyor", "toast.offline": "İnternet yok, kayıtlı kopya gösteriliyor",
+    "toast.allowNotif": "Tarayıcı ayarlarında bu site için bildirimlere izin ver. Şimdilik sayfadaki sesle hatırlatacağım",
+    "toast.remindIn": "Dersten {n} dk önce hatırlatacağım", "toast.remOff": "Hatırlatmalar kapalı",
+    "toast.copied": "Bağlantı kopyalandı", "toast.installed": "Uygulama yüklendi 🎉",
+    "sync.busy": "Güncelleniyor…", "sync.ok": "Çevrimiçi", "sync.stale": "OshTU kapalı", "sync.error": "Ağ hatası", "sync.off": "Çevrimdışı",
+    "ex.whatLaz": "LAZ (laboratuvar dersleri)", "ex.whatExams": "sınav",
+    "ex.loading": "Yükleniyor…", "ex.none": "Henüz yayımlanmadı",
+    "ex.noneText": "OshTU sitesinde {what} takvimi henüz yok. Yayımlanınca burada otomatik görünecek.",
+    "ex.consult": "Danışma", "roomShort": "derslik",
+    "hero.laz": "LAZ takvimi", "hero.labs": "Laboratuvar dersleri", "hero.session": "Sınav dönemi", "hero.exams": "Sınavlar",
+    "choose": "Seç", "roomPrefix": "Derslik ", "thisWeek": "Bu hafta", "nextWeek": "Gelecek hafta", "week": "Hafta",
+    "weekTop": "Tek hafta", "weekBottom": "Çift hafta",
+    "now.pair": "Şu an {n}. ders", "now.left": "{d} kaldı", "now.firstAt": "İlk ders {t}",
+    "now.break": "Ara · sırada {n}. ders", "now.in": "{d} sonra", "now.dayOff": "Bugün tatil",
+    "now.over": "Bugünkü dersler bitti", "now.nextFirst": "{rel}: ilk ders {t} — {s}", "now.noneRel": "{rel}: ders yok",
+    "sub": "{n}. alt grup", "loadingSchedule": "Program yükleniyor…", "firstLoad": "İlk yükleme birkaç saniye sürer",
+    "sunday": "Pazar", "restDay": "Tatil günü, dinlen!", "noPairs": "Ders yok",
+    "roomFreeDay": "Derslik bütün gün boş", "freeDay": "{rel}: boş gün",
+    "gap.free": "Boş", "gap.window": "Boşluk", "gap.big": "Uzun ara",
+    "other": "{w} haftada: {s}", "other.top": "Tek", "other.bottom": "Çift", "noPair": "ders yok",
+    "todaySuffix": "bugün", "roomFree": "Boş",
+    "synced": "OshTU sitesiyle karşılaştırıldı: {ago}", "staleSuffix": " · OshTU sitesine şu an ulaşılamıyor",
+    "err.title": "Yüklenemedi", "err.server": "Sunucu geçici olarak kullanılamıyor.", "err.noNet": "İnternet bağlantısı yok.",
+    "err.tail": "Bağlantı gelince program yüklenip telefona kaydedilecek.", "retry": "Tekrar dene",
+    "rem.title": "{m} dk sonra {n}. ders ({t})",
+    "hint.simple": "Basit: telefonun standart bildirim sesi.",
+    "hint.melody": "Normal: uygulamanın kendi melodisi.",
+    "hint.voice": "Sesli: melodiden sonra ses kaç dakika kaldığını, hangi derslik ve ders olduğunu ve {who} söyler.",
+    "who.group": "dersi kimin verdiğini", "who.teacher": "hangi grup olduğunu", "who.room": "hangi grup olduğunu ve dersi kimin verdiğini",
+    "hint.iosVoice": " iPhone'da ses uygulama açıkken çalar; kapalıysa melodili bildirim gelir.",
+    "hint.voiceLang": " Ders adlarını Rusça ses okur.",
+    "nh.android": "Melodili hatırlatma uygulama kapalıyken de gelir.",
+    "nh.ios": "Melodili hatırlatma uygulama kapalıyken de gelir. iPhone sorunca bildirimlere izin ver.",
+    "nh.browserAndroid": "Tarayıcıda hatırlatmalar yalnızca site açıkken çalışır. Her zaman gelmesi için Android uygulamasını yükle (aşağıda).",
+    "nh.browser": "Tarayıcıda hatırlatmalar yalnızca site açıkken çalışır.",
+    "set.course": "{n}. sınıf", "set.teacher": "Öğretim görevlisi · {d}", "set.room": "Derslik {n}", "set.building": "Bina {n}",
+    "type.lec": "Teorik ders", "type.prac": "Uygulama", "type.lab": "Laboratuvar", "type.sem": "Seminer",
+    "typeShort.lec": "teorik", "typeShort.prac": "uyg.", "typeShort.lab": "lab", "typeShort.sem": "sem.",
+    "lesson": "Ders", "dur.h": "sa", "dur.min": "dk",
+    "w.title": "Bugünün dersleri", "w.upd": "güncellendi {t}", "w.offline": "Bağlantı yok. İnternet gelince veriler görünecek.",
+    "w.open": "Uygulamayı aç ve program seç", "w.monday": "Pazartesi", "weekLow.top": "tek", "weekLow.bottom": "çift",
+  };
+
+  // ---------- 中文 ----------
+  D.zh = {
+    "app.title": "奥什理工大学课程表", "app.docTitle": "奥什理工大学课程表：今日与本周课程",
+    "setup.lead": "适用于学生、教师以及需要查询教室课表的所有人。只需选择一次，应用会自动显示当天的课程。",
+    "kiosk.qrTitle": "在手机上打开", "kiosk.qrText": "用手机相机扫描二维码。课程表随身携带：免费，离线可用。", "kiosk.qrTarget": "{n}：在手机上查看", "kiosk.qrTargetText": "用手机相机扫描二维码，即可在手机上打开此课程表。", "kiosk.home": "返回首页", "kiosk.all": "全部", "kiosk.still": "您还在吗？", "kiosk.stillText": "屏幕即将返回首页", "kiosk.continue": "继续",
+    "mode.group": "学生", "mode.teacher": "教师", "mode.room": "教室",
+    "f.semester": "学期", "f.faculty": "院系", "f.course": "年级", "f.chooseCourse": "选择年级",
+    "course.n": "{n} 年级", "f.group": "班级", "f.facCourseFirst": "请先选择院系和年级",
+    "f.dept": "部门 / 学院", "f.teacher": "教师", "f.search": "按姓氏搜索…",
+    "f.deptFirst": "请先选择部门", "f.building": "教学楼", "f.room": "教室", "f.buildingFirst": "请先选择教学楼",
+    "loading": "加载中…", "loadError": "加载失败", "done": "完成", "cancel": "取消",
+    "choose.faculty": "选择院系", "choose.group": "选择班级", "choose.dept": "选择部门",
+    "choose.teacher": "选择教师（{n}）", "choose.nobody": "未找到", "choose.building": "选择教学楼",
+    "choose.room": "选择教室", "building.n": "{n} 号楼", "sem.autoNow": "自动（当前：{s}）",
+    "err.groups": "无法加载班级列表。请检查网络后重试。",
+    "err.teachers": "无法加载教师列表。请检查网络。",
+    "err.rooms": "无法加载教室列表。请检查网络。",
+    "err.noServer": "无法连接服务器。首次设置需要联网。",
+    "aria.change": "更换", "aria.refresh": "刷新", "aria.settings": "设置", "aria.hide": "隐藏",
+    "aria.close": "关闭", "aria.back": "后退", "aria.forward": "前进", "aria.days": "星期",
+    "install.title": "安装应用", "install.sub": "主屏幕图标，离线可用", "install.btn": "安装",
+    "apk.title": "桌面小组件", "apk.sub": "下载带小组件的 Android 应用", "apk.btn": "下载",
+    "apk.iosSub": "在 iPhone 主屏幕显示课程", "apk.iosBtn": "设置",
+    "today": "今天", "tomorrow": "明天", "yesterday": "昨天", "dayAfter": "后天",
+    "inDays": "{n} 天后", "inDaysFull": "{n} {w}后", "daysAgo": "{n} 天前", "toToday": "回到今天",
+    "sec.classes": "课程", "sec.exams": "考查与考试", "sec.laz": "LAZ",
+    "view.day": "日", "view.week": "周",
+    "settings": "设置", "change": "更换",
+    "s.notify": "🔔 课前提醒", "off": "关闭", "nMin": "{n} 分钟",
+    "s.how": "提醒方式", "style.simple": "简单", "style.melody": "普通", "style.voice": "语音",
+    "s.test": "▶︎ 测试提醒", "s.week": "当前是哪一周", "week.top": "单周", "week.bottom": "双周",
+    "s.weekHint": "在学校网站上，单元格被横线分开：上方为单周，下方为双周。单双周自动切换。",
+    "s.semester": "学期", "auto": "自动", "sem.autumn": "秋季", "sem.spring": "春季",
+    "s.theme": "主题", "theme.light": "浅色", "theme.dark": "深色", "s.lang": "语言",
+    "s.widget": "主屏幕小组件",
+    "s.apkHint": "<b>Android：</b>下载应用，内含带 ‹ › 按钮的“今日课程”小组件。安装后打开应用，选择班级（或教师、教室），然后长按屏幕空白处 → <b>小组件</b> →“Расписание ОшТУ”。",
+    "s.apkBtn": "下载 Android 应用（APK）",
+    "s.apkNote": "手机会询问是否允许从浏览器安装，请为 Chrome 选择允许。",
+    "s.iosText": "<b>iPhone：</b>通过免费的 Scriptable 应用添加主屏幕和锁屏小组件，1 分钟即可完成。",
+    "s.iosBtn": "设置 iPhone 小组件",
+    "s.appWidget": "长按桌面空白处 → <b>小组件</b> → 找到“Расписание ОшТУ”→ 拖到屏幕上。小组件中：‹ › 切换日期，点标题返回今天，点“updated”一行刷新。",
+    "s.appWidgetIos": "长按屏幕空白处 → <b>编辑</b> → <b>添加小组件</b> → 找到“Расписание ОшТУ”。也可用于锁屏。小组件中的 ‹ › 可切换日期（iOS 17+）。",
+    "s.webWidget": "网页小组件（适用于 iPhone 及其他应用）", "copy": "复制", "s.openWidget": "打开网页小组件 →",
+    "s.installApp": "安装应用", "s.iosHint": "<b>iPhone：</b>Safari →“共享”→“添加到主屏幕”。",
+    "s.refreshNow": "立即刷新课程表",
+    "about": "关于应用", "about.dev": "开发者：<b>ESA</b> 公司", "about.owner": "所有者：Samat Adylovich Erkebaev",
+    "about.note": "奥什理工大学官方应用，经校长批准。课程表来自 portal.oshtu.kg，每 20 分钟同步一次。离线可用。",
+    "about.privacy": "隐私政策 →", "about.more": "了解更多 →", "foot": "© 2026 ESA · Samat Adylovich Erkebaev",
+    "ago.just": "刚刚", "ago.min": "{n} 分钟前", "ago.h": "{n} 小时前",
+    "toast.weekChanged": "学校网站上的本周课程表有变动",
+    "toast.nextWeek": "下周课程表已发布", "toast.updated": "课程表已更新",
+    "toast.stale": "学校网站无法访问，显示已保存的副本", "toast.actual": "课程表已是最新",
+    "toast.failed": "更新失败，显示已保存的副本", "toast.offline": "没有网络，显示已保存的副本",
+    "toast.allowNotif": "请在浏览器设置中允许本网站发送通知，目前将用页面声音提醒",
+    "toast.remindIn": "将在课前 {n} 分钟提醒", "toast.remOff": "提醒已关闭",
+    "toast.copied": "链接已复制", "toast.installed": "应用已安装 🎉",
+    "sync.busy": "更新中…", "sync.ok": "在线", "sync.stale": "学校网站不可用", "sync.error": "网络错误", "sync.off": "离线",
+    "ex.whatLaz": "LAZ（实验课）", "ex.whatExams": "考查与考试",
+    "ex.loading": "加载中…", "ex.none": "尚未发布",
+    "ex.noneText": "学校网站上还没有{what}安排。发布后会自动显示在这里。",
+    "ex.consult": "答疑", "roomShort": "教室",
+    "hero.laz": "LAZ 安排", "hero.labs": "实验课", "hero.session": "考试周", "hero.exams": "考查与考试",
+    "choose": "选择", "roomPrefix": "教室 ", "thisWeek": "本周", "nextWeek": "下周", "week": "周",
+    "weekTop": "单周", "weekBottom": "双周",
+    "now.pair": "正在上第 {n} 节课", "now.left": "还剩 {d}", "now.firstAt": "第一节课 {t}",
+    "now.break": "课间 · 接下来第 {n} 节课", "now.in": "{d}后", "now.dayOff": "今天休息",
+    "now.over": "今天的课已结束", "now.nextFirst": "{rel}：第一节课 {t}，{s}", "now.noneRel": "{rel}：没有课",
+    "sub": "第 {n} 小组", "loadingSchedule": "正在加载课程表…", "firstLoad": "首次加载需要几秒钟",
+    "sunday": "星期日", "restDay": "休息日，好好休息！", "noPairs": "没有课",
+    "roomFreeDay": "教室全天空闲", "freeDay": "{rel}没有课",
+    "gap.free": "空闲", "gap.window": "空课", "gap.big": "大课间",
+    "other": "{w}：{s}", "other.top": "单周", "other.bottom": "双周", "noPair": "没有课",
+    "todaySuffix": "今天", "roomFree": "空闲",
+    "synced": "与学校网站核对：{ago}", "staleSuffix": " · 学校网站目前无法访问",
+    "err.title": "加载失败", "err.server": "服务器暂时不可用。", "err.noNet": "没有网络连接。",
+    "err.tail": "恢复联网后，课程表会自动加载并保存到手机。", "retry": "重试",
+    "rem.title": "{m} 分钟后上第 {n} 节课（{t}）",
+    "hint.simple": "简单：手机默认通知音。",
+    "hint.melody": "普通：应用专属铃声。",
+    "hint.voice": "语音：铃声之后，语音会播报剩余时间、教室、课程以及{who}。",
+    "who.group": "授课教师", "who.teacher": "上课班级", "who.room": "上课班级和授课教师",
+    "hint.iosVoice": " 在 iPhone 上，应用打开时才会播放语音；关闭时会收到带铃声的通知。",
+    "hint.voiceLang": " 课程名称由俄语语音朗读。",
+    "nh.android": "即使应用已关闭，也会收到带专属铃声的提醒。",
+    "nh.ios": "即使应用已关闭，也会收到带专属铃声的提醒。iPhone 询问时请允许通知。",
+    "nh.browserAndroid": "在浏览器中，仅在网站打开时提醒。若要始终收到提醒，请安装 Android 应用（见下方）。",
+    "nh.browser": "在浏览器中，仅在网站打开时提醒。",
+    "set.course": "{n} 年级", "set.teacher": "教师 · {d}", "set.room": "教室 {n}", "set.building": "{n} 号楼",
+    "type.lec": "讲课", "type.prac": "实践课", "type.lab": "实验课", "type.sem": "研讨课",
+    "typeShort.lec": "讲课", "typeShort.prac": "实践", "typeShort.lab": "实验", "typeShort.sem": "研讨",
+    "lesson": "课程", "dur.h": "小时", "dur.min": "分钟",
+    "w.title": "今日课程", "w.upd": "更新于 {t}", "w.offline": "没有网络。联网后将显示数据。",
+    "w.open": "请打开应用并选择课程表", "w.monday": "星期一", "weekLow.top": "单周", "weekLow.bottom": "双周",
+  };
+
+  // ---------- 한국어 ----------
+  D.ko = {
+    "app.title": "오시공과대학교 시간표", "app.docTitle": "오시공과대학교 시간표: 오늘과 이번 주 수업",
+    "setup.lead": "학생, 교수, 강의실 시간표가 필요한 모든 분을 위한 앱입니다. 한 번만 선택하면 오늘 수업이 자동으로 표시됩니다.",
+    "kiosk.qrTitle": "휴대폰에서 열기", "kiosk.qrText": "카메라로 코드를 스캔하세요. 시간표를 항상 휴대폰에서: 무료, 인터넷 없이도 사용 가능.", "kiosk.qrTarget": "{n} 휴대폰으로 보기", "kiosk.qrTargetText": "카메라로 코드를 스캔하면 이 시간표가 휴대폰에서 바로 열립니다.", "kiosk.home": "처음으로", "kiosk.all": "전체", "kiosk.still": "아직 계신가요?", "kiosk.stillText": "곧 처음 화면으로 돌아갑니다", "kiosk.continue": "계속하기",
+    "mode.group": "학생", "mode.teacher": "교수", "mode.room": "강의실",
+    "f.semester": "학기", "f.faculty": "학부 / 대학", "f.course": "학년", "f.chooseCourse": "학년 선택",
+    "course.n": "{n}학년", "f.group": "반", "f.facCourseFirst": "먼저 학부와 학년을 선택하세요",
+    "f.dept": "부서 / 대학", "f.teacher": "교수", "f.search": "성으로 검색…",
+    "f.deptFirst": "먼저 부서를 선택하세요", "f.building": "건물", "f.room": "강의실", "f.buildingFirst": "먼저 건물을 선택하세요",
+    "loading": "불러오는 중…", "loadError": "불러오기 오류", "done": "완료", "cancel": "취소",
+    "choose.faculty": "학부 선택", "choose.group": "반 선택", "choose.dept": "부서 선택",
+    "choose.teacher": "교수 선택 ({n})", "choose.nobody": "검색 결과 없음", "choose.building": "건물 선택",
+    "choose.room": "강의실 선택", "building.n": "{n}호관", "sem.autoNow": "자동 (현재 {s})",
+    "err.groups": "반 목록을 불러오지 못했습니다. 인터넷을 확인하고 다시 시도하세요.",
+    "err.teachers": "교수 목록을 불러오지 못했습니다. 인터넷을 확인하세요.",
+    "err.rooms": "강의실 목록을 불러오지 못했습니다. 인터넷을 확인하세요.",
+    "err.noServer": "서버에 연결할 수 없습니다. 처음 설정할 때는 인터넷이 필요합니다.",
+    "aria.change": "변경", "aria.refresh": "새로고침", "aria.settings": "설정", "aria.hide": "숨기기",
+    "aria.close": "닫기", "aria.back": "뒤로", "aria.forward": "앞으로", "aria.days": "요일",
+    "install.title": "앱 설치", "install.sub": "홈 화면 아이콘, 오프라인 사용", "install.btn": "설치",
+    "apk.title": "홈 화면 위젯", "apk.sub": "위젯이 있는 Android 앱 다운로드", "apk.btn": "다운로드",
+    "apk.iosSub": "iPhone 홈 화면에서 수업 확인", "apk.iosBtn": "설정",
+    "today": "오늘", "tomorrow": "내일", "yesterday": "어제", "dayAfter": "모레",
+    "inDays": "{n}일 후", "inDaysFull": "{n}{w} 후", "daysAgo": "{n}일 전", "toToday": "오늘로",
+    "sec.classes": "수업", "sec.exams": "시험", "sec.laz": "LAZ",
+    "view.day": "일", "view.week": "주",
+    "settings": "설정", "change": "변경",
+    "s.notify": "🔔 수업 전 알림", "off": "끔", "nMin": "{n}분",
+    "s.how": "알림 방식", "style.simple": "간단", "style.melody": "일반", "style.voice": "음성",
+    "s.test": "▶︎ 알림 테스트", "s.week": "현재 어떤 주인가요", "week.top": "홀수 주", "week.bottom": "짝수 주",
+    "s.weekHint": "학교 사이트에서는 칸이 선으로 나뉩니다. 위는 홀수 주, 아래는 짝수 주입니다. 주는 자동으로 바뀝니다.",
+    "s.semester": "학기", "auto": "자동", "sem.autumn": "가을", "sem.spring": "봄",
+    "s.theme": "테마", "theme.light": "밝게", "theme.dark": "어둡게", "s.lang": "언어",
+    "s.widget": "홈 화면 위젯",
+    "s.apkHint": "<b>Android:</b> 앱을 다운로드하세요. ‹ › 버튼이 있는 “오늘 수업” 위젯이 들어 있습니다. 설치 후 앱을 열어 반(또는 교수, 강의실)을 선택하고, 화면 빈 곳을 길게 누르기 → <b>위젯</b> → “Расписание ОшТУ”.",
+    "s.apkBtn": "Android 앱 다운로드 (APK)",
+    "s.apkNote": "브라우저에서 설치할 권한을 요청하면 Chrome에 대해 허용하세요.",
+    "s.iosText": "<b>iPhone:</b> 무료 Scriptable 앱으로 홈 화면과 잠금 화면 위젯을 1분 만에 설정할 수 있습니다.",
+    "s.iosBtn": "iPhone 위젯 설정",
+    "s.appWidget": "홈 화면 빈 곳을 길게 누르기 → <b>위젯</b> → “Расписание ОшТУ” 찾기 → 화면으로 끌어오기. 위젯에서 ‹ ›는 다른 날, 제목을 누르면 오늘, “updated” 줄을 누르면 새로고침됩니다.",
+    "s.appWidgetIos": "화면 빈 곳을 길게 누르기 → <b>편집</b> → <b>위젯 추가</b> → “Расписание ОшТУ” 찾기. 잠금 화면에서도 사용할 수 있습니다. 위젯의 ‹ ›는 다른 날입니다 (iOS 17+).",
+    "s.webWidget": "웹 위젯 (iPhone 및 다른 앱용)", "copy": "복사", "s.openWidget": "웹 위젯 열기 →",
+    "s.installApp": "앱 설치", "s.iosHint": "<b>iPhone:</b> Safari → “공유” → “홈 화면에 추가”.",
+    "s.refreshNow": "지금 시간표 새로고침",
+    "about": "앱 정보", "about.dev": "개발: <b>ESA</b>", "about.owner": "소유자: Samat Adylovich Erkebaev",
+    "about.note": "총장이 승인한 오시공과대학교 공식 앱입니다. 시간표는 portal.oshtu.kg에서 가져오며 20분마다 동기화됩니다. 인터넷 없이도 작동합니다.",
+    "about.privacy": "개인정보 처리방침 →", "about.more": "앱 자세히 보기 →", "foot": "© 2026 ESA · Samat Adylovich Erkebaev",
+    "ago.just": "방금", "ago.min": "{n}분 전", "ago.h": "{n}시간 전",
+    "toast.weekChanged": "학교 사이트에서 이번 주 시간표가 변경되었습니다",
+    "toast.nextWeek": "다음 주 시간표가 나왔습니다", "toast.updated": "시간표가 업데이트되었습니다",
+    "toast.stale": "학교 사이트에 연결할 수 없어 저장된 시간표를 표시합니다", "toast.actual": "최신 시간표입니다",
+    "toast.failed": "업데이트하지 못해 저장된 시간표를 표시합니다", "toast.offline": "인터넷이 없어 저장된 시간표를 표시합니다",
+    "toast.allowNotif": "브라우저 설정에서 이 사이트의 알림을 허용하세요. 지금은 페이지 소리로 알려 드립니다",
+    "toast.remindIn": "수업 {n}분 전에 알려 드립니다", "toast.remOff": "알림이 꺼졌습니다",
+    "toast.copied": "링크가 복사되었습니다", "toast.installed": "앱이 설치되었습니다 🎉",
+    "sync.busy": "업데이트 중…", "sync.ok": "온라인", "sync.stale": "학교 사이트 접속 불가", "sync.error": "네트워크 오류", "sync.off": "오프라인",
+    "ex.whatLaz": "LAZ(실험 수업)", "ex.whatExams": "시험",
+    "ex.loading": "불러오는 중…", "ex.none": "아직 발표되지 않음",
+    "ex.noneText": "학교 사이트에 {what} 일정이 아직 없습니다. 발표되면 여기에 자동으로 표시됩니다.",
+    "ex.consult": "상담", "roomShort": "강의실",
+    "hero.laz": "LAZ 일정", "hero.labs": "실험 수업", "hero.session": "시험 기간", "hero.exams": "시험",
+    "choose": "선택", "roomPrefix": "강의실 ", "thisWeek": "이번 주", "nextWeek": "다음 주", "week": "주",
+    "weekTop": "홀수 주", "weekBottom": "짝수 주",
+    "now.pair": "지금 {n}교시", "now.left": "{d} 남음", "now.firstAt": "첫 수업 {t}",
+    "now.break": "쉬는 시간 · 다음은 {n}교시", "now.in": "{d} 후", "now.dayOff": "오늘은 휴일입니다",
+    "now.over": "오늘 수업이 끝났습니다", "now.nextFirst": "{rel}: 첫 수업 {t}, {s}", "now.noneRel": "{rel}: 수업 없음",
+    "sub": "{n}분반", "loadingSchedule": "시간표를 불러오는 중…", "firstLoad": "처음에는 몇 초 걸립니다",
+    "sunday": "일요일", "restDay": "휴일입니다. 푹 쉬세요!", "noPairs": "수업 없음",
+    "roomFreeDay": "강의실이 하루 종일 비어 있습니다", "freeDay": "{rel}: 수업 없는 날",
+    "gap.free": "비어 있음", "gap.window": "공강", "gap.big": "긴 쉬는 시간",
+    "other": "{w}: {s}", "other.top": "홀수 주", "other.bottom": "짝수 주", "noPair": "수업 없음",
+    "todaySuffix": "오늘", "roomFree": "비어 있음",
+    "synced": "학교 사이트와 확인: {ago}", "staleSuffix": " · 현재 학교 사이트에 연결할 수 없음",
+    "err.title": "불러오지 못했습니다", "err.server": "서버를 일시적으로 사용할 수 없습니다.", "err.noNet": "인터넷에 연결되어 있지 않습니다.",
+    "err.tail": "다시 연결되면 시간표를 불러와 휴대폰에 저장합니다.", "retry": "다시 시도",
+    "rem.title": "{m}분 후 {n}교시 ({t})",
+    "hint.simple": "간단: 휴대폰 기본 알림음.",
+    "hint.melody": "일반: 앱 전용 멜로디.",
+    "hint.voice": "음성: 멜로디 후 남은 시간, 강의실, 수업, {who}을 음성으로 알려 줍니다.",
+    "who.group": "담당 교수님 이름", "who.teacher": "수업 듣는 반", "who.room": "담당 교수님과 수업 듣는 반",
+    "hint.iosVoice": " iPhone에서는 앱이 열려 있을 때 음성이 나오고, 닫혀 있으면 멜로디 알림이 옵니다.",
+    "hint.voiceLang": " 과목 이름은 러시아어 음성으로 읽습니다.",
+    "nh.android": "앱이 닫혀 있어도 전용 멜로디로 알림이 옵니다.",
+    "nh.ios": "앱이 닫혀 있어도 전용 멜로디로 알림이 옵니다. iPhone이 물으면 알림을 허용하세요.",
+    "nh.browserAndroid": "브라우저에서는 사이트가 열려 있을 때만 알림이 작동합니다. 항상 받으려면 Android 앱을 설치하세요 (아래).",
+    "nh.browser": "브라우저에서는 사이트가 열려 있을 때만 알림이 작동합니다.",
+    "set.course": "{n}학년", "set.teacher": "교수 · {d}", "set.room": "강의실 {n}", "set.building": "{n}호관",
+    "type.lec": "강의", "type.prac": "실습", "type.lab": "실험", "type.sem": "세미나",
+    "typeShort.lec": "강의", "typeShort.prac": "실습", "typeShort.lab": "실험", "typeShort.sem": "세미나",
+    "lesson": "수업", "dur.h": "시간", "dur.min": "분",
+    "w.title": "오늘 수업", "w.upd": "{t} 업데이트", "w.offline": "연결되지 않았습니다. 인터넷에 연결되면 표시됩니다.",
+    "w.open": "앱을 열고 시간표를 선택하세요", "w.monday": "월요일", "weekLow.top": "홀수 주", "weekLow.bottom": "짝수 주",
+  };
+
   // ---------- дни недели и месяцы (свои, чтобы не зависеть от поддержки языка в браузере) ----------
   const CAL = {
     ru: {
@@ -311,6 +599,27 @@
     },
   };
 
+  Object.assign(CAL, {
+    tr: {
+      wd: ["", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
+      wds: ["", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+      mon: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+      mons: ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"],
+    },
+    zh: {
+      wd: ["", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"],
+      wds: ["", "周一", "周二", "周三", "周四", "周五", "周六", "周日"],
+      mon: Array.from({ length: 12 }, (_, k) => `${k + 1}月`),
+      mons: Array.from({ length: 12 }, (_, k) => `${k + 1}月`),
+    },
+    ko: {
+      wd: ["", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"],
+      wds: ["", "월", "화", "수", "목", "금", "토", "일"],
+      mon: Array.from({ length: 12 }, (_, k) => `${k + 1}월`),
+      mons: Array.from({ length: 12 }, (_, k) => `${k + 1}월`),
+    },
+  });
+
   function savedLang() {
     try {
       const s = JSON.parse(localStorage.getItem("oshtu.settings") || "{}");
@@ -324,11 +633,13 @@
     if (LANGS.includes(q)) return q;
     const s = savedLang();
     if (s) return s;
+    // Роботы поисковиков «говорят» по-английски, и Google показывал сайт с английским заголовком.
+    // Им отдаём то же, что написано в самой странице, — русский.
+    if (/bot|crawl|spider|slurp|google-inspectiontool/i.test(navigator.userAgent)) return "ru";
     const nav = (navigator.languages || [navigator.language || "ru"]).map((x) => String(x).toLowerCase());
     for (const n of nav) {
-      if (n.startsWith("ky")) return "ky";
-      if (n.startsWith("ru")) return "ru";
-      if (n.startsWith("en")) return "en";
+      const l = LANGS.find((x) => n.startsWith(x));
+      if (l) return l;
     }
     return "ru";
   }
@@ -336,7 +647,7 @@
   let lang = detect();
 
   function t(key, vars) {
-    let s = (D[lang] && D[lang][key]) ?? D.ru[key] ?? key;
+    let s = (D[lang] && D[lang][key]) ?? (["ru", "ky"].includes(lang) ? null : D.en[key]) ?? D.ru[key] ?? key;
     if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : m));
     return s;
   }
@@ -349,12 +660,16 @@
   function dateLong(d) {
     const c = cal();
     if (lang === "ky") return `${cap(c.wd[iso(d)])}, ${d.getDate()}-${c.mon[d.getMonth()]}`;
+    if (lang === "tr") return `${dayMonth(d)}, ${c.wd[iso(d)]}`;
+    if (lang === "zh" || lang === "ko") return `${dayMonth(d)} ${c.wd[iso(d)]}`;
     return `${cap(c.wd[iso(d)])}, ${d.getDate()} ${c.mon[d.getMonth()]}`;
   }
   /** «16 ноября» / «16-ноябрь» / «16 November» (short=true → «16 ноя») */
   function dayMonth(d, short) {
     const c = cal();
     const m = short ? c.mons[d.getMonth()] : c.mon[d.getMonth()];
+    if (lang === "zh") return `${m}${d.getDate()}日`;
+    if (lang === "ko") return `${m} ${d.getDate()}일`;
     return lang === "ky" ? `${d.getDate()}-${m}` : `${d.getDate()} ${m}`;
   }
   const weekdayLong = (d) => cap(cal().wd[iso(d)]);
@@ -375,8 +690,8 @@
     if (lang === "en") return n === 1 ? f[0] : f[1];
     return f[0];
   }
-  const PAIRS = { ru: ["пара", "пары", "пар"], ky: ["пара"], en: ["class", "classes"] };
-  const DAYS = { ru: ["день", "дня", "дней"], ky: ["күн"], en: ["day", "days"] };
+  const PAIRS = { ru: ["пара", "пары", "пар"], ky: ["пара"], en: ["class", "classes"], tr: ["ders"], zh: ["节课"], ko: ["수업"] };
+  const DAYS = { ru: ["день", "дня", "дней"], ky: ["күн"], en: ["day", "days"], tr: ["gün"], zh: ["天"], ko: ["일"] };
 
   /** Расставить переводы на статичной разметке: data-i18n, data-i18n-html, data-i18n-ph, data-i18n-aria. */
   function apply(root = document) {
@@ -384,7 +699,7 @@
     root.querySelectorAll("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
     root.querySelectorAll("[data-i18n-ph]").forEach((el) => el.setAttribute("placeholder", t(el.dataset.i18nPh)));
     root.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   }
 
   function setLang(l) {

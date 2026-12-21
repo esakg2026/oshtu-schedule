@@ -5,7 +5,7 @@
   "use strict";
   const C = window.Core;
   const I = window.I18N;
-  const APP_VERSION = "1.9";
+  const APP_VERSION = "2.0";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const lang = () => (I && I.lang) || "ru";
@@ -52,30 +52,71 @@
       sGroup: "Feedback & help", sRate: "⭐ Rate the app", sHelp: "💬 Help & chat", offline: "No internet — message not sent",
     },
   };
+  Object.assign(T, {
+    tr: {
+      rateTitle: "Uygulamayı nasıl buldunuz?", rateSub: "Uygulamayı puanlayın, daha iyi olmasına yardımcı olur.",
+      ratePh: "Kısaca: neyi beğendiniz, ne iyileştirilmeli? (isteğe bağlı)", send: "Gönder", later: "Sonra",
+      thanks: "Geri bildiriminiz için teşekkürler! 💙", chooseStars: "1 ile 5 arasında yıldız seçin", sendErr: "Gönderilemedi, interneti kontrol edin",
+      stars: ["Kötü", "Eh işte", "Fena değil", "İyi", "Mükemmel!"],
+      helpTitle: "Yardım", helpHello: "Merhaba! Ben OshTU Ders Programı asistanıyım. Sorunuzu yazın, hemen yanıtlayayım. Bir insanla konuşmak isterseniz “Geliştiriciye yaz” düğmesine basın.",
+      ask: "Sorunuzu yazın…", toDev: "Geliştiriciye yaz", toBot: "Asistana sor",
+      devMode: "Mesaj geliştiriciye (Samat Erkebaev) gidecek. Yanıt burada görünecek.", devSent: "Mesaj geliştiriciye gönderildi. Yanıt bu sohbette görünecek.",
+      unknown: "Kesin bir yanıtım yok, sorunuzu geliştiriciye ilettim. Yanıt burada görünecek.",
+      you: "Siz", bot: "Asistan", dev: "Geliştirici", newReply: "💬 Geliştirici yanıt verdi",
+      quick: ["Program nasıl güncelleniyor?", "Widget nasıl eklenir?", "Hatırlatmalar gelmiyor", "Çift hafta nedir?"],
+      sGroup: "Geri bildirim ve yardım", sRate: "⭐ Uygulamayı puanla", sHelp: "💬 Yardım ve sohbet", offline: "İnternet yok, mesaj gönderilmedi",
+    },
+    zh: {
+      rateTitle: "您觉得这个应用怎么样？", rateSub: "请为应用评分，帮助我们改进。",
+      ratePh: "简单说说：喜欢什么，需要改进什么？（可选）", send: "发送", later: "以后再说",
+      thanks: "感谢您的反馈！💙", chooseStars: "请选择 1 到 5 颗星", sendErr: "发送失败，请检查网络",
+      stars: ["很差", "一般", "还行", "很好", "非常棒！"],
+      helpTitle: "帮助", helpHello: "您好！我是课程表助手。请提问，我会马上回答。如需人工帮助，请点“联系开发者”。",
+      ask: "请输入问题…", toDev: "联系开发者", toBot: "询问助手",
+      devMode: "消息将发送给开发者（Samat Erkebaev）。回复会显示在这里。", devSent: "消息已发送给开发者。回复会显示在此聊天中。",
+      unknown: "我没有确切的答案，已将您的问题转给开发者。回复会显示在这里。",
+      you: "您", bot: "助手", dev: "开发者", newReply: "💬 开发者已回复",
+      quick: ["课程表如何更新？", "如何添加小组件？", "收不到提醒", "什么是双周？"],
+      sGroup: "反馈与帮助", sRate: "⭐ 评价应用", sHelp: "💬 帮助与聊天", offline: "没有网络，消息未发送",
+    },
+    ko: {
+      rateTitle: "앱이 마음에 드시나요?", rateSub: "앱을 평가해 주시면 개선에 도움이 됩니다.",
+      ratePh: "간단히: 좋은 점, 개선할 점은? (선택 사항)", send: "보내기", later: "나중에",
+      thanks: "의견을 주셔서 감사합니다! 💙", chooseStars: "별점 1~5개를 선택하세요", sendErr: "보내지 못했습니다. 인터넷을 확인하세요",
+      stars: ["나빠요", "그저 그래요", "괜찮아요", "좋아요", "최고예요!"],
+      helpTitle: "도움말", helpHello: "안녕하세요! 시간표 앱 도우미입니다. 질문하시면 바로 답해 드립니다. 직접 문의하려면 “개발자에게 쓰기”를 누르세요.",
+      ask: "질문을 입력하세요…", toDev: "개발자에게 쓰기", toBot: "도우미에게 질문",
+      devMode: "메시지가 개발자(Samat Erkebaev)에게 전달됩니다. 답변은 여기에 표시됩니다.", devSent: "개발자에게 메시지를 보냈습니다. 답변은 이 채팅에 표시됩니다.",
+      unknown: "정확한 답을 찾지 못해 개발자에게 질문을 전달했습니다. 답변은 여기에 표시됩니다.",
+      you: "나", bot: "도우미", dev: "개발자", newReply: "💬 개발자가 답변했습니다",
+      quick: ["시간표는 어떻게 업데이트되나요?", "위젯은 어떻게 추가하나요?", "알림이 오지 않아요", "짝수 주가 무엇인가요?"],
+      sGroup: "의견 및 도움말", sRate: "⭐ 앱 평가하기", sHelp: "💬 도움말 및 채팅", offline: "인터넷이 없어 메시지를 보내지 못했습니다",
+    },
+  });
   const tt = (k) => (T[lang()] || T.ru)[k] ?? T.ru[k];
 
   // ---------- база знаний помощника ----------
   // keys — слова для поиска (на всех трёх языках), a — ответ на каждом языке.
   const KB = [
-    { keys: ["обнов", "синхрон", "актуал", "свеж", "жаңы", "update", "sync", "fresh", "суббот", "ишемби", "saturday"],
+    { keys: ["обнов", "синхрон", "актуал", "свеж", "жаңы", "update", "sync", "fresh", "суббот", "ишемби", "saturday", "güncel", "更新", "업데이트"],
       a: {
         ru: "Расписание сверяется с сайтом portal.oshtu.kg каждые 20 минут. Каждую субботу ОшТУ выкладывает расписание на следующую неделю — приложение подхватывает его само. Обновить вручную: нажмите на «Онлайн» вверху или ⚙ → «Обновить расписание сейчас».",
         ky: "Жадыбал portal.oshtu.kg сайты менен ар 20 мүнөттө салыштырылат. Ар ишембиде ОшТУ кийинки аптанын жадыбалын жарыялайт — тиркеме аны өзү алат. Колго жаңылоо: жогорудагы «Онлайн» дегенди басыңыз же ⚙ → «Жадыбалды азыр жаңылоо».",
         en: "The schedule is checked against portal.oshtu.kg every 20 minutes. Every Saturday OshTU publishes next week's schedule and the app picks it up automatically. To refresh manually, tap “Online” at the top or ⚙ → “Refresh schedule now”.",
       } },
-    { keys: ["виджет", "widget", "рабочий стол", "главный экран", "башкы экран", "home screen"],
+    { keys: ["виджет", "widget", "рабочий стол", "главный экран", "башкы экран", "home screen", "小组件", "위젯"],
       a: {
         ru: "Android: скачайте приложение (⚙ → «Скачать приложение для Android»), откройте его, затем долгое нажатие на пустом месте экрана → «Виджеты» → «Расписание ОшТУ». iPhone: ⚙ → «Настроить виджет для iPhone» (через бесплатное приложение Scriptable).",
         ky: "Android: тиркемени жүктөп алыңыз (⚙ → «Android үчүн тиркемени жүктөө»), ачыңыз, андан соң экрандын бош жерин узак басыңыз → «Виджеттер» → «Расписание ОшТУ». iPhone: ⚙ → «iPhone үчүн виджетти жөндөө» (акысыз Scriptable тиркемеси аркылуу).",
         en: "Android: download the app (⚙ → “Download the Android app”), open it, then long-press an empty spot on the screen → “Widgets” → “Расписание ОшТУ”. iPhone: ⚙ → “Set up the iPhone widget” (via the free Scriptable app).",
       } },
-    { keys: ["напомин", "уведомл", "звук", "голос", "мелод", "эскерт", "билдирме", "үн", "remind", "notif", "sound", "voice", "alarm"],
+    { keys: ["напомин", "уведомл", "звук", "голос", "мелод", "эскерт", "билдирме", "үн", "remind", "notif", "sound", "voice", "alarm", "hatırlat", "提醒", "알림"],
       a: {
         ru: "⚙ → «Напоминание перед парой»: выберите 5, 10 или 15 минут и стиль — простой, обычный (мелодия) или голосовой. Нажмите «Проверить напоминание». В Android-приложении разрешите уведомления и «Будильники и напоминания». В браузере напоминания работают, только пока сайт открыт.",
         ky: "⚙ → «Пара алдында эскертүү»: 5, 10 же 15 мүнөттү жана стилди тандаңыз — жөнөкөй, кадимки (обон) же үн менен. «Эскертүүнү текшерүү» баскычын басыңыз. Android тиркемесинде билдирмелерге жана «Ойготкучтар жана эскертүүлөргө» уруксат бериңиз. Браузерде эскертүүлөр сайт ачык турганда гана иштейт.",
         en: "⚙ → “Reminder before class”: choose 5, 10 or 15 minutes and a style — simple, normal (melody) or voice. Tap “Test reminder”. In the Android app allow notifications and “Alarms & reminders”. In a browser, reminders only work while the site is open.",
       } },
-    { keys: ["чётн", "четн", "нечет", "неделя", "верх", "нижн", "жуп", "так апта", "апта", "odd", "even", "week"],
+    { keys: ["чётн", "четн", "нечет", "неделя", "верх", "нижн", "жуп", "так апта", "апта", "odd", "even", "week", "hafta", "单周", "双周", "짝수", "홀수"],
       a: {
         ru: "На сайте ОшТУ ячейка делится линией: сверху — нечётная неделя, снизу — чётная. Приложение само чередует недели и показывает нужную. Если перепутано — ⚙ → «Какая неделя сейчас».",
         ky: "ОшТУнун сайтында уяча сызык менен бөлүнөт: үстү — так апта, асты — жуп апта. Тиркеме апталарды өзү алмаштырып, керектүүсүн көрсөтөт. Эгер чаташса — ⚙ → «Азыр кайсы апта».",
@@ -107,9 +148,9 @@
       } },
     { keys: ["язык", "кыргыз", "англ", "тил", "language", "english", "kyrgyz"],
       a: {
-        ru: "Язык меняется в ⚙ → «🌐 Язык»: русский, кыргызча или English.",
-        ky: "Тил ⚙ → «🌐 Тил» бөлүмүндө өзгөрөт: орусча, кыргызча же English.",
-        en: "Change the language in ⚙ → “🌐 Language”: Russian, Kyrgyz or English.",
+        ru: "Язык меняется в ⚙ → «🌐 Язык»: Русский, Кыргызча, English, Türkçe, 中文, 한국어.",
+        ky: "Тил ⚙ → «🌐 Тил» бөлүмүндө өзгөрөт: Русский, Кыргызча, English, Türkçe, 中文, 한국어.",
+        en: "Change the language in ⚙ → “🌐 Language”: Русский, Кыргызча, English, Türkçe, 中文, 한국어.",
       } },
     { keys: ["установ", "скачать", "apk", "приложен", "орнот", "жүктө", "install", "download", "app store", "play"],
       a: {
@@ -138,20 +179,20 @@
   ];
   // \b не работает с кириллицей, поэтому граница слова задаётся явно
   const GREET_RE = /^\s*(привет|здравств|здрасте|добр(ый|ое)\s+(день|вечер|утро)|салам|ассалом|ассалам|салем|кандайсыз|кандай)/i;
-  const GREET_EN = /^\s*(hi|hello|hey|good\s+(morning|afternoon|evening))\b/i;
-  const GREET = { test: (s) => GREET_RE.test(s) || GREET_EN.test(s) };
-  const THANK = /(спасибо|рахмат|thank)/i;
+  const GREET_EN = /^\s*(hi|hello|hey|merhaba|selam|good\s+(morning|afternoon|evening))\b/i;
+  const GREET = { test: (s) => GREET_RE.test(s) || GREET_EN.test(s) || /^\s*(你好|您好|안녕)/.test(s) };
+  const THANK = /(спасибо|рахмат|thank|teşekkür|谢谢|감사)/i;
 
   function botAnswer(q) {
     const s = q.toLowerCase();
     const l = lang();
-    if (THANK.test(s)) return { ru: "Пожалуйста! Обращайтесь 🙂", ky: "Эч нерсе эмес! Дагы суроо болсо жазыңыз 🙂", en: "You're welcome! Ask anytime 🙂" }[l];
+    if (THANK.test(s)) return { ru: "Пожалуйста! Обращайтесь 🙂", ky: "Эч нерсе эмес! Дагы суроо болсо жазыңыз 🙂", en: "You're welcome! Ask anytime 🙂", tr: "Rica ederim! 🙂", zh: "不客气！🙂", ko: "천만에요! 🙂" }[l];
     let best = null, score = 0;
     for (const item of KB) {
       const n = item.keys.reduce((a, k) => a + (s.includes(k) ? 1 : 0), 0);
       if (n > score) { score = n; best = item; }
     }
-    if (best) return best.a[l] || best.a.ru;
+    if (best) return best.a[l] || best.a.en;
     if (GREET.test(s)) return tt("helpHello");
     return null;
   }
@@ -211,7 +252,7 @@
       for (const k of Object.keys(actions)) delete pending[k];
       store.set("oshtu.actions", pending);
       setUnread(r && r.unread || 0);
-      if (unread) toast(tt("newReply"), 4000);
+      if (unread && !kiosk) toast(tt("newReply"), 4000);
     } catch {}
     maybeAskRating();
   }
@@ -220,6 +261,8 @@
     unread = n;
     const b = $("settingsBtn");
     if (b) b.classList.toggle("has-badge", n > 0);
+    const f = $("buddyFab");
+    if (f) f.classList.toggle("has-badge", n > 0);
     const h = $("sHelpBtn");
     if (h) h.dataset.badge = n > 0 ? String(n) : "";
   }
@@ -236,7 +279,10 @@
   // ---------- окно отзыва ----------
   // Появляется само, когда человек уже освоился: открыл приложение ≥4 раз в ≥2 разных дня
   // и попробовал ≥4 разных функций. «Позже» — спросим снова через 8 открытий (не больше 3 раз).
+  // на общем терминале нет личного чата и окна отзыва
+  const kiosk = !!(window.Kiosk && window.Kiosk.on);
   function maybeAskRating() {
+    if (kiosk) return;
     const f = local();
     if (f.rated || f.prompts >= 3 || f.opens < Math.max(4, f.nextAt)) return;
     if (f.days.length < 2 || f.acts.length < 4) return;
@@ -335,8 +381,9 @@
       }
     } catch {}
   }
-  function openChat() {
+  function openChat(noAnim) {
     const d = $("chatDlg");
+    d.classList.toggle("no-anim", noAnim === true);
     toDev = false;
     drawMode();
     drawChat();
@@ -417,10 +464,27 @@
     return null;
   }
 
+  // App Store требует согласия до первой отправки вопроса в чужой ИИ (в приложении для iPhone)
+  function aiConsent() {
+    if (!window.OshtuNative || store.get("oshtu.aiok")) return true;
+    const q = {
+      ru: "Твой вопрос, последние сообщения чата и расписание получит ИИ Claude компании Anthropic, чтобы ответить. Не пиши личные данные. Продолжить?",
+      ky: "Жооп берүү үчүн сурооңду, чаттын акыркы билдирүүлөрүн жана жадыбалды Anthropic компаниясынын Claude ИИси алат. Жеке маалымат жазба. Улантасыңбы?",
+      en: "To answer, your question, recent chat messages and timetable are sent to Claude, an AI by Anthropic. Don't share personal data. Continue?",
+      tr: "Yanıt için sorun, son mesajların ve programın Anthropic'in yapay zekâsı Claude'a gönderilir. Kişisel bilgi yazma. Devam edilsin mi?",
+      zh: "为了回答，你的问题、最近的聊天消息和课表会发送给 Anthropic 的 AI Claude。请勿填写个人信息。继续吗？",
+      ko: "답변을 위해 질문, 최근 채팅 메시지, 시간표가 Anthropic의 AI Claude로 전송돼요. 개인정보는 쓰지 마세요. 계속할까요?",
+    };
+    if (!window.confirm(q[lang()] || q.en)) return false;
+    store.set("oshtu.aiok", true);
+    return true;
+  }
+
   async function sendChat(text) {
     text = String(text || "").trim();
     if (!text) return;
     if (!navigator.onLine) { toast(tt("offline")); return; }
+    if (!toDev && !aiConsent()) return;
     const now = new Date().toISOString();
     history.push({ sender: "user", body: text, at: now });
     $("chatInput").value = "";
@@ -549,6 +613,7 @@
     setInterval(() => { if (document.visibilityState === "visible" && !$("chatDlg").open) checkUnread(); }, 5 * 60e3);
   }
   async function checkUnread() {
+    if (kiosk) return;
     try {
       const r = await C.rpc("oshtu_chat_get", { p_device: deviceId() });
       if (Array.isArray(r)) {
@@ -559,7 +624,7 @@
     } catch {}
   }
 
-  window.Support = { act, openRate, openChat, relabel, botAnswer, version: APP_VERSION };
+  window.Support = { act, openRate, openChat, relabel, botAnswer, deviceId, text: tt, version: APP_VERSION };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

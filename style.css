@@ -583,3 +583,111 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: #ef4444; box-shadow: 0 0 0 2px var(--surface);
 }
 .badge-btn { position: relative; }
+
+/* выбор языка: 6 кнопок с флагами (картинки, а не эмодзи: Windows не показывает флаги-эмодзи) */
+.lang-grid { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
+.lang-grid button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; white-space: nowrap; }
+.lang-grid button::before { content: ""; flex: none; width: 21px; height: 14px; border-radius: 3px; background: center / cover no-repeat; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.lang-grid [data-v="ru"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 20%22%3E%3Cpath fill=%22%23fff%22 d=%22M0 0h30v20H0z%22/%3E%3Cpath fill=%22%230039a6%22 d=%22M0 6.67h30V20H0z%22/%3E%3Cpath fill=%22%23d52b1e%22 d=%22M0 13.33h30V20H0z%22/%3E%3C/svg%3E"); }
+.lang-grid [data-v="ky"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 20%22%3E%3Cpath fill=%22%23e8112d%22 d=%22M0 0h30v20H0z%22/%3E%3Cg fill=%22%23ffef00%22%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(0 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(18 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(36 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(54 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(72 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(90 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(108 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(126 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(144 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(162 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(180 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(198 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(216 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(234 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(252 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(270 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(288 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(306 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(324 15 10)%22/%3E%3Cpath d=%22M15 3.6l.9 2.6h-1.8z%22 transform=%22rotate(342 15 10)%22/%3E%3Ccircle cx=%2215%22 cy=%2210%22 r=%224%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23e8112d%22 stroke-width=%22.6%22%3E%3Ccircle cx=%2215%22 cy=%2210%22 r=%222.6%22/%3E%3Cpath d=%22M12.7 9.1q2.3 1.4 4.6 0M12.7 10.9q2.3-1.4 4.6 0M14.1 7.7q1.4 2.3 0 4.6M15.9 7.7q-1.4 2.3 0 4.6%22/%3E%3C/g%3E%3C/svg%3E"); }
+.lang-grid [data-v="en"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 20%22%3E%3Cpath fill=%22%23012169%22 d=%22M0 0h30v20H0z%22/%3E%3Cpath stroke=%22%23fff%22 stroke-width=%224%22 d=%22M0 0l30 20M30 0L0 20%22/%3E%3Cpath stroke=%22%23c8102e%22 stroke-width=%221.4%22 d=%22M0 0l30 20M30 0L0 20%22/%3E%3Cpath fill=%22%23fff%22 d=%22M11.5 0h7v20h-7zM0 6.5h30v7H0z%22/%3E%3Cpath fill=%22%23c8102e%22 d=%22M13 0h4v20h-4zM0 8h30v4H0z%22/%3E%3C/svg%3E"); }
+.lang-grid [data-v="tr"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 20%22%3E%3Cpath fill=%22%23e30a17%22 d=%22M0 0h30v20H0z%22/%3E%3Ccircle cx=%2211%22 cy=%2210%22 r=%225%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2212.3%22 cy=%2210%22 r=%224%22 fill=%22%23e30a17%22/%3E%3Cpolygon fill=%22%23fff%22 points=%2215.10,10.00 16.83,9.44 16.83,7.62 17.90,9.09 19.62,8.53 18.55,10.00 19.62,11.47 17.90,10.91 16.83,12.38 16.83,10.56%22/%3E%3C/svg%3E"); }
+.lang-grid [data-v="zh"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 20%22%3E%3Cpath fill=%22%23de2910%22 d=%22M0 0h30v20H0z%22/%3E%3Cpolygon fill=%22%23ffde00%22 points=%225.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07%22/%3E%3Cpolygon fill=%22%23ffde00%22 points=%2210.34,1.06 10.32,1.79 11.00,2.03 10.30,2.24 10.28,2.96 9.87,2.36 9.17,2.56 9.62,1.99 9.21,1.38 9.89,1.63%22/%3E%3Cpolygon fill=%22%23ffde00%22 points=%2212.71,3.29 12.38,3.94 12.89,4.45 12.17,4.34 11.84,4.99 11.73,4.27 11.01,4.16 11.66,3.83 11.55,3.11 12.06,3.62%22/%3E%3Cpolygon fill=%22%23ffde00%22 points=%2212.00,6.00 12.22,6.69 12.95,6.69 12.36,7.12 12.59,7.81 12.00,7.38 11.41,7.81 11.64,7.12 11.05,6.69 11.78,6.69%22/%3E%3Cpolygon fill=%22%23ffde00%22 points=%2210.34,8.06 10.32,8.79 11.00,9.03 10.30,9.24 10.28,9.96 9.87,9.36 9.17,9.56 9.62,8.99 9.21,8.38 9.89,8.63%22/%3E%3C/svg%3E"); }
+.lang-grid [data-v="ko"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 20%22%3E%3Cpath fill=%22%23fff%22 d=%22M0 0h30v20H0z%22/%3E%3Cg transform=%22rotate(33.7 15 10)%22%3E%3Cpath fill=%22%23cd2e3a%22 d=%22M10 10a5 5 0 0 1 10 0z%22/%3E%3Cpath fill=%22%230047a0%22 d=%22M10 10a5 5 0 0 0 10 0z%22/%3E%3Ccircle cx=%2212.5%22 cy=%2210%22 r=%222.5%22 fill=%22%23cd2e3a%22/%3E%3Ccircle cx=%2217.5%22 cy=%2210%22 r=%222.5%22 fill=%22%230047a0%22/%3E%3C/g%3E%3Cg fill=%22%23000%22%3E%3Cg transform=%22translate(6.2 4.6) rotate(-56.3)%22%3E%3Cpath d=%22M-2 -1.5h4v.8h-4z%22/%3E%3Cpath d=%22M-2 -0.3h4v.8h-4z%22/%3E%3Cpath d=%22M-2 0.9h4v.8h-4z%22/%3E%3C/g%3E%3Cg transform=%22translate(23.8 15.4) rotate(-56.3)%22%3E%3Cpath d=%22M-2 -1.5h1.8v.8H-2zM.2 -1.5H2v.8H.2z%22/%3E%3Cpath d=%22M-2 -0.3h1.8v.8H-2zM.2 -0.3H2v.8H.2z%22/%3E%3Cpath d=%22M-2 0.9h1.8v.8H-2zM.2 0.9H2v.8H.2z%22/%3E%3C/g%3E%3Cg transform=%22translate(23.8 4.6) rotate(56.3)%22%3E%3Cpath d=%22M-2 -1.5h1.8v.8H-2zM.2 -1.5H2v.8H.2z%22/%3E%3Cpath d=%22M-2 -0.3h4v.8h-4z%22/%3E%3Cpath d=%22M-2 0.9h1.8v.8H-2zM.2 0.9H2v.8H.2z%22/%3E%3C/g%3E%3Cg transform=%22translate(6.2 15.4) rotate(56.3)%22%3E%3Cpath d=%22M-2 -1.5h4v.8h-4z%22/%3E%3Cpath d=%22M-2 -0.3h1.8v.8H-2zM.2 -0.3H2v.8H.2z%22/%3E%3Cpath d=%22M-2 0.9h4v.8h-4z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+
+/* ===== большой экран: терминал в холле (kiosk.js) ===== */
+.kiosk-only { display: none !important; }
+html.kiosk { overflow: hidden; }
+html.kiosk body {
+  height: var(--kh); min-height: 0; overflow: hidden;
+  display: grid; grid-template: "head" auto "page" minmax(0, 1fr) "qr" auto / minmax(0, 1fr);
+}
+html.kiosk .kiosk-head { display: flex !important; grid-area: head; align-items: center; gap: 14px; padding: 18px 24px 10px; }
+.kiosk-head img { border-radius: 14px; user-select: none; touch-action: none; }
+.kiosk-brand { flex: 1; min-width: 0; }
+.kiosk-brand b { display: block; font-size: 24px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+.kiosk-brand span { font-size: 15px; color: var(--muted); }
+.kiosk-time { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+html.kiosk .setup, html.kiosk .main {
+  grid-area: page; width: 100%; max-width: none; min-height: 0; margin: 0; overflow-y: auto;
+  scrollbar-width: none; overscroll-behavior: contain;
+}
+html.kiosk .setup::-webkit-scrollbar, html.kiosk .main::-webkit-scrollbar { display: none; }
+html.kiosk .setup { padding: 8px 24px 16px; place-items: center stretch; }
+html.kiosk .setup-card { max-width: none; padding: 26px 28px; }
+html.kiosk .setup-card .setup-logo, html.kiosk .setup-card h1, html.kiosk #setupAbout,
+html.kiosk #semField, html.kiosk #fTeacherSearch { display: none; }
+html.kiosk .setup-card p { font-size: 17px; margin-bottom: 18px; }
+html.kiosk .setup-card p:has(#setupAbout) { display: none; }
+html.kiosk .lang-seg { margin: 0 0 18px; }
+html.kiosk .seg button { font-size: 17px; padding: 13px 6px; }
+html.kiosk .field span { font-size: 15px; }
+html.kiosk .field select { font-size: 19px; padding: 17px 44px 17px 18px; border-radius: 16px; cursor: pointer; }
+html.kiosk .setup-card .btn-block { font-size: 19px; padding: 17px; }
+
+html.kiosk .main { padding: 0 24px 92px; }
+html.kiosk #settingsBtn, html.kiosk .install-banner, html.kiosk .sync-info { display: none !important; }
+html.kiosk-shared #kioskHome { display: inline-block !important; font-size: 16px; padding: 10px 18px; }
+html.kiosk .topbar { height: 60px; }
+html.kiosk .chip { font-size: 19px; padding: 10px 16px 10px 18px; }
+html.kiosk .hero { padding-top: 6px; }
+html.kiosk .now-title { font-size: 18px; }
+html.kiosk .now-time { font-size: 21px; }
+html.kiosk .now-sub { font-size: 16px; }
+html.kiosk .sections button { font-size: 16px; padding: 11px 18px; }
+html.kiosk .wd { padding: 10px 0; }
+html.kiosk .wd small { font-size: 13px; }
+html.kiosk .wd b { font-size: 22px; }
+html.kiosk .wd .cnt { font-size: 12px; height: 16px; }
+html.kiosk .pair { grid-template-columns: 66px 1fr; padding: 16px 18px 16px 12px; }
+html.kiosk .subject { font-size: 20px; }
+html.kiosk .meta { font-size: 17px; }
+html.kiosk .tag { font-size: 13px; }
+html.kiosk .pair-time span { font-size: 16px; }
+html.kiosk .pair-time em { font-size: 14px; }
+html.kiosk .wk-row { font-size: 16px; grid-template-columns: 24px 54px 1fr auto; }
+html.kiosk .wk-row .t, html.kiosk .wk-row .r, html.kiosk .wk-row .s small { font-size: 14px; }
+html.kiosk .bottom-bar { bottom: 232px; }
+html.kiosk .nav-btn { width: 72px; height: 54px; }
+html.kiosk .today-btn { height: 54px; min-width: 170px; font-size: 18px; }
+
+html.kiosk .kiosk-qr {
+  display: flex !important; grid-area: qr; align-items: center; gap: 24px; height: 218px; padding: 18px 24px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-radius: 30px 30px 0 0;
+}
+.kiosk-qr-code { flex: none; width: 182px; height: 182px; border-radius: 18px; overflow: hidden; background: #fff; }
+.kiosk-qr-code svg { display: block; width: 100%; height: 100%; }
+.kiosk-qr b { display: block; font-size: 27px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+.kiosk-qr p { margin: 8px 0 0; font-size: 18px; line-height: 1.35; }
+
+.kiosk-pick {
+  border: 0; border-radius: 28px; padding: 20px 22px; width: calc(100% - 40px); max-width: 640px;
+  max-height: calc(var(--kh) - 60px); background: var(--bg); color: var(--text);
+}
+.kiosk-pick[open] { display: flex; flex-direction: column; }
+.kiosk-pick::backdrop { background: rgba(8, 10, 20, 0.55); }
+.kiosk-pick .icon-btn { width: 54px; height: 54px; font-size: 22px; background: var(--surface-2); }
+.kiosk-letters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.kiosk-letters button { border: 0; border-radius: 12px; min-width: 46px; height: 46px; padding: 0 10px; font-weight: 700; font-size: 18px; background: var(--surface-2); }
+.kiosk-list { display: grid; gap: 8px; margin-top: 14px; overflow-y: auto; overscroll-behavior: contain; }
+.kiosk-list.tiles { grid-template-columns: repeat(3, 1fr); }
+.kiosk-list button { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 17px 18px; font-size: 19px; font-weight: 600; text-align: left; }
+.kiosk-list.tiles button { text-align: center; padding: 19px 6px; }
+.kiosk-list button.active, .kiosk-letters button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.kiosk-idle { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 10, 20, 0.6); }
+.kiosk-idle-card { width: 420px; background: var(--surface); border-radius: 30px; padding: 30px; text-align: center; }
+.kiosk-idle-card b { font-size: 27px; line-height: 1.2; }
+.kiosk-idle-sec { font-size: 76px; line-height: 1.2; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.kiosk-idle-card p { margin: 0 0 14px; color: var(--muted); font-size: 18px; }
+.kiosk-idle-card .btn { font-size: 20px; padding: 18px; }
+
+html.kiosk-shared body { user-select: none; -webkit-user-select: none; }
+/* горизонтальный большой экран: QR-код сбоку */
+html.kiosk-wide body { grid-template: "head head" auto "page qr" minmax(0, 1fr) / minmax(0, 1fr) 340px; }
+html.kiosk-wide .kiosk-qr { flex-direction: column; justify-content: center; text-align: center; height: auto; border-radius: 30px 0 0 0; }
+html.kiosk-wide .kiosk-qr-code { width: 270px; height: 270px; }
+html.kiosk-wide .bottom-bar { bottom: 18px; left: calc(50% - 170px); }
+html.kiosk .lang-grid button { font-size: 18px; gap: 10px; }
+html.kiosk .lang-grid button::before { width: 30px; height: 20px; }

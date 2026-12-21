@@ -10,6 +10,8 @@
   <meta name="theme-color" content="#0d0f17" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="newyear.css" />
+  <script src="newyear.js"></script>
   <style>
     .page { max-width: 680px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px 40px; }
     .back { color: var(--accent); text-decoration: none; font-weight: 600; }
@@ -62,6 +64,7 @@
           <li><b>Render</b> — хостинг сайта приложения.</li>
           <li><b>Supabase</b> — база данных с расписанием.</li>
           <li><b>Anthropic (Claude)</b> — ИИ-помощник в чате. Ему передаются ваш вопрос, несколько последних сообщений этого чата и открытое расписание выбранной группы/преподавателя/аудитории, чтобы ответить. Номер устройства и другие данные ИИ не получает. Не пишите в чат личные данные.</li>
+          <li><b>Google (Gemini)</b> — режим «Учёба», только для пользователей от 18 лет. Google получает ваши вопросы, последние сообщения этого режима и, если вы начали разговор, звук с микрофона. Номер устройства Google не передаётся. Мы не храним тексты, картинки и звук этого режима: сохраняется только количество запросов для дневного лимита. Микрофон включается только после нажатия «Начать разговор».</li>
         </ul>
         <p>Как любые веб-серверы, они могут временно хранить технические журналы (IP-адрес, время запроса) для защиты и работы сервиса.</p>
         <h2>Удаление данных</h2>
@@ -105,6 +108,7 @@
           <li><b>Render</b> — тиркеменин сайтын жайгаштыруу.</li>
           <li><b>Supabase</b> — жадыбал сакталган маалымат базасы.</li>
           <li><b>Anthropic (Claude)</b> — чаттагы ИИ-жардамчы. Жооп берүү үчүн ага сурооңуз, ушул чаттын акыркы бир нече билдирүүсү жана тандалган топтун/окутуучунун/аудиториянын ачык жадыбалы берилет. Түзмөктүн номерин жана башка маалыматты ИИ албайт. Чатка жеке маалыматыңызды жазбаңыз.</li>
+          <li><b>Google (Gemini)</b> — «Окуу» режими, 18 жаштан өткөндөр үчүн гана. Google сурооңузду, ушул режимдеги акыркы билдирүүлөрдү жана сүйлөшүүнү баштасаңыз, микрофондун үнүн алат. Түзмөктүн номери Google'га берилбейт. Биз бул режимдин тексттерин, сүрөттөрүн жана үнүн сактабайбыз: күндүк лимит үчүн суроолордун саны гана сакталат. Микрофон «Сүйлөшүүнү баштоо» басылганда гана күйөт.</li>
         </ul>
         <p>Бардык веб-серверлер сыяктуу эле, алар кызматты коргоо жана иштетүү үчүн техникалык журналдарды (IP-дарек, суроо-талаптын убактысы) убактылуу сакташы мүмкүн.</p>
         <h2>Маалыматты өчүрүү</h2>
@@ -148,6 +152,7 @@
           <li><b>Render</b> — hosting of the app's website.</li>
           <li><b>Supabase</b> — the schedule database.</li>
           <li><b>Anthropic (Claude)</b> — the AI assistant in the chat. To answer, it receives your question, the last few messages of this chat and the public timetable of the chosen group/teacher/room. It does not receive the device number or other data. Please don't write personal data in the chat.</li>
+          <li><b>Google (Gemini)</b> — the Study mode, only for users aged 18 or over. Google receives your questions, the latest messages of this mode and, if you start a talk, the microphone audio. The device number is not sent to Google. We do not store the texts, pictures or audio of this mode, only the number of requests for the daily limit. The microphone turns on only after you tap “Start talking”.</li>
         </ul>
         <p>Like any web servers, they may temporarily keep technical logs (IP address, request time) for security and operation.</p>
         <h2>Deleting data</h2>
@@ -163,6 +168,7 @@
   <script>
     (function () {
       var l = (window.I18N && window.I18N.lang) || "ru";
+      if (["ru", "ky"].indexOf(l) < 0) l = "en";
       var titles = { ru: "Политика конфиденциальности", ky: "Купуялык саясаты", en: "Privacy policy" };
       document.documentElement.lang = l;
       document.title = titles[l] || titles.ru;

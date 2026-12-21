@@ -357,6 +357,28 @@
     },
   };
 
+  // турецкий, китайский, корейский: шаблоны фраз
+  const SPEECH_TPL = {
+    tr: {
+      type: { лк: "teorik ders", пр: "uygulama", лб: "laboratuvar", ла: "laboratuvar", се: "seminer" },
+      start: (m, n) => `Dersin başlamasına ${m} dakika kaldı. ${n}. ders.`, startRoom: (m, n) => `${m} dakika sonra bu derslikte ${n}. ders başlıyor.`,
+      room: (b, r) => (b ? `Bina ${b}, derslik ${r}.` : `Derslik ${r}.`), group: (g, s) => `Grup ${g}${s ? `, alt grup ${s}` : ""}.`,
+      teacher: (x) => `Öğretim görevlisi: ${x}.`, sub: (s) => `${s}. alt grup için.`,
+    },
+    zh: {
+      type: { лк: "讲课", пр: "实践课", лб: "实验课", ла: "实验课", се: "研讨课" },
+      start: (m, n) => `还有 ${m} 分钟上课。第 ${n} 节课。`, startRoom: (m, n) => `${m} 分钟后，本教室开始第 ${n} 节课。`,
+      room: (b, r) => (b ? `${b} 号楼 ${r} 教室。` : `${r} 教室。`), group: (g, s) => `班级 ${g}${s ? `，第 ${s} 小组` : ""}。`,
+      teacher: (x) => `教师：${x}。`, sub: (s) => `第 ${s} 小组。`,
+    },
+    ko: {
+      type: { лк: "강의", пр: "실습", лб: "실험", ла: "실험", се: "세미나" },
+      start: (m, n) => `수업 시작까지 ${m}분 남았습니다. ${n}교시입니다.`, startRoom: (m, n) => `${m}분 후 이 강의실에서 ${n}교시가 시작됩니다.`,
+      room: (b, r) => (b ? `${b}호관 ${r}호 강의실입니다.` : `${r}호 강의실입니다.`), group: (g, s) => `${g} 반${s ? `, ${s}분반` : ""}입니다.`,
+      teacher: (x) => `담당: ${x}.`, sub: (s) => `${s}분반 수업입니다.`,
+    },
+  };
+
   function minutesWord(n) {
     const m10 = n % 10, m100 = n % 100;
     if (m10 === 1 && m100 !== 11) return "минута";
@@ -378,6 +400,18 @@
     const tw = S.type[l.type] || "";
     const [b, r] = splitRoom(l.room);
     const parts = [];
+
+    const P = SPEECH_TPL[lang];
+    if (P) {
+      const ty = P.type[l.type];
+      parts.push(kind === "room" ? P.startRoom(minutes, pair.n) : P.start(minutes, pair.n));
+      parts.push(`${l.subject}${ty ? ", " + ty : ""}.`);
+      if (kind !== "room" && l.room) parts.push(P.room(b, r));
+      if (kind !== "group" && l.group) parts.push(P.group(l.group, l.sub));
+      if (kind !== "teacher" && teacher) parts.push(P.teacher(teacher));
+      if (kind === "group" && l.sub) parts.push(P.sub(l.sub));
+      return parts.join(" ");
+    }
 
     if (lang === "ky") {
       const ord = S.ord[pair.n] ? `${S.ord[pair.n]} пара` : `${pair.n}-пара`;
@@ -423,14 +457,14 @@
    * а если его нет в телефоне — русский (алфавит общий).
    */
   const CYR = /[А-Яа-яЁёӨөҮүҢң]/;
-  const LAT = /[A-Za-z]/;
+  const LETTER = /\p{L}/u;
   function speechSegments(text, lang = langNow()) {
-    if (lang !== "en") return [{ text, lang }];
+    if (lang === "ru" || lang === "ky") return [{ text, lang }];
     const out = [];
     for (const w of text.split(/(\s+)/)) {
-      const k = CYR.test(w) ? "ru" : LAT.test(w) ? "en" : null;
+      const k = CYR.test(w) ? "ru" : LETTER.test(w) ? lang : null;
       const last = out[out.length - 1];
-      if (!last) out.push({ text: w, lang: k || "en" });
+      if (!last) out.push({ text: w, lang: k || lang });
       else if (k && k !== last.lang) out.push({ text: w, lang: k });
       else last.text += w;
     }
@@ -439,9 +473,11 @@
 
   function pickVoice(lang) {
     const voices = speechSynthesis.getVoices();
-    const want = lang === "ky" ? [/^ky/i, /^ru/i] : lang === "en" ? [/^en/i] : [/^ru/i];
+    const want = lang === "ky" ? [/^ky/i, /^ru/i] : [new RegExp("^" + lang, "i")];
+    // из нескольких голосов берём самый живой: нейросетевые звучат заметно естественнее обычных
+    const score = (v) => (/natural|neural|premium/i.test(v.name) ? 4 : /enhanced|siri/i.test(v.name) ? 3 : /google/i.test(v.name) ? 2 : /desktop|compact|espeak/i.test(v.name) ? 0 : 1);
     for (const re of want) {
-      const v = voices.find((x) => re.test(x.lang));
+      const v = voices.filter((x) => re.test(x.lang)).sort((a, b) => score(b) - score(a))[0];
       if (v) return v;
     }
     return null;
@@ -454,7 +490,7 @@
       for (const seg of speechSegments(text, lang)) {
         const u = new SpeechSynthesisUtterance(seg.text);
         const v = pickVoice(seg.lang);
-        u.lang = v ? v.lang : { ru: "ru-RU", ky: "ru-RU", en: "en-US" }[seg.lang];
+        u.lang = v ? v.lang : { ru: "ru-RU", ky: "ru-RU", en: "en-US", tr: "tr-TR", zh: "zh-CN", ko: "ko-KR" }[seg.lang];
         if (v) u.voice = v;
         u.rate = 0.95;
         speechSynthesis.speak(u);

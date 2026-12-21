@@ -18,7 +18,10 @@
     '<svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
   // ---------- настройки (с переходом со старого формата «только группа») ----------
-  let settings = C.store.get(SETTINGS_KEY, {}) || {};
+  // Общий терминал в холле: выбор каждого человека живёт только до сброса и нигде не сохраняется.
+  const K = window.Kiosk || { on: false, shared: false, start() {}, showTarget() {} };
+  const freshShared = () => ({ lang: "ru", theme: "light", notify: 0, notifyStyle: "melody", semester: "auto" });
+  let settings = K.shared ? freshShared() : C.store.get(SETTINGS_KEY, {}) || {};
   if (settings.groupId && !settings.mode) {
     settings.mode = "group";
     settings.targetId = settings.groupId;
@@ -26,7 +29,7 @@
   }
   if (settings.notify == null) settings.notify = 5;
   if (!settings.notifyStyle) settings.notifyStyle = "melody"; // simple | melody | voice
-  if (!I.LANGS.includes(settings.lang)) settings.lang = I.lang; // ru | ky | en
+  if (!I.LANGS.includes(settings.lang)) settings.lang = I.lang; // ru | ky | en | tr | zh | ko
   I.setLang(settings.lang);
 
   const state = {
@@ -57,6 +60,8 @@
       if (!settings.targetId) return;
       const payload = {
         ...settings,
+        // виджеты и уведомления Android/iOS пока знают только ru, ky, en
+        lang: ["ru", "ky"].includes(settings.lang) ? settings.lang : "en",
         // совместимость со старыми версиями приложений (понимали только группы)
         groupId: mode() === "group" ? settings.targetId : 0,
         groupName: mode() === "group" ? settings.targetName : "",
@@ -67,7 +72,7 @@
     } catch {}
   }
   const saveSettings = () => {
-    C.store.set(SETTINGS_KEY, settings);
+    if (!K.shared) C.store.set(SETTINGS_KEY, settings);
     pushToNative();
   };
 
@@ -300,7 +305,7 @@
       $("dayLabel").textContent = thisWeek ? t("thisWeek") : nextWeek ? t("nextWeek") : t("week");
       const satStr = I.dayMonth(sat);
       $("dayTitle").textContent =
-        mon.getMonth() === sat.getMonth() && I.lang !== "ky"
+        mon.getMonth() === sat.getMonth() && ["ru", "en", "tr"].includes(I.lang)
           ? `${mon.getDate()} – ${satStr}`
           : `${I.dayMonth(mon, true)} – ${satStr}`;
     } else {
@@ -564,8 +569,7 @@
     if (!I.LANGS.includes(l)) return;
     settings.lang = l;
     I.setLang(l);
-    C.store.set(SETTINGS_KEY, settings);
-    pushToNative();
+    saveSettings();
     applyStaticTexts();
     if (!$("main").hidden) {
       setSync(state.sync);
@@ -573,6 +577,41 @@
     }
     if ($("settings").open) fillSettings();
     if (window.Support) window.Support.relabel();
+    updateKiosk();
+  }
+
+  // ================= большой экран (kiosk.js) =================
+  // QR-код рядом: на экране выбора — ссылка на приложение, в расписании — сразу на это расписание
+  function updateKiosk() {
+    if (!K.on) return;
+    const open = !$("main").hidden && settings.targetId;
+    K.showTarget(open ? {
+      mode: mode(), id: settings.targetId,
+      name: (mode() === "teacher" && settings.targetFull) || settings.targetName,
+      label: (mode() === "room" ? t("roomPrefix") : "") + settings.targetName,
+    } : null);
+  }
+
+  // человек ушёл — следующий начинает с чистого экрана
+  function resetKiosk() {
+    settings = freshShared();
+    Object.assign(state, { data: null, exams: { 0: null, 1: null }, view: "day", section: "classes", date: null });
+    setupRelang = null;
+    $("main").hidden = true;
+    $("fTeacherSearch").value = "";
+    for (const id of ["fFaculty", "fDept", "fBuilding"]) $(id).value = "";
+    for (const [id, key] of [["fGroup", "f.facCourseFirst"], ["fTeacher", "f.deptFirst"], ["fRoom", "f.buildingFirst"]]) {
+      $(id).innerHTML = `<option value="">${esc(t(key))}</option>`;
+      $(id).disabled = true;
+    }
+    // память терминала не должна расти: держим не больше 80 расписаний для работы без интернета
+    try {
+      const keys = Object.keys(localStorage).filter((k) => /^oshtu\.(tt|ex)\./.test(k));
+      keys.slice(0, Math.max(0, keys.length - 80)).forEach((k) => C.store.del(k));
+    } catch {}
+    setLanguage(settings.lang);
+    showSetup(false);
+    $("setup").scrollTop = $("main").scrollTop = 0;
   }
 
   function applyStaticTexts() {
@@ -583,7 +622,8 @@
     });
     document.querySelectorAll("#setupLang button, #sLang button").forEach((b) => b.classList.toggle("active", b.dataset.v === I.lang));
     $("privacyLink").href = `privacy.html?l=${I.lang}`;
-    const aboutPage = { ru: "raspisanie-oshtu.html", ky: "oshtu-jadybaly.html", en: "oshtu-schedule.html" }[I.lang] || "raspisanie-oshtu.html";
+    $("ownerLink").href = { ru: "erkebaev-samat.html", ky: "erkebaev-samat-ky.html" }[I.lang] || "samat-erkebaev.html";
+    const aboutPage = { ru: "raspisanie-oshtu.html", ky: "oshtu-jadybaly.html", en: "oshtu-schedule.html" }[I.lang] || "oshtu-schedule.html";
     for (const id of ["aboutLink", "setupAbout"]) if ($(id)) $(id).href = aboutPage;
     const isI = isIOS();
     $("apkBannerText").textContent = isI ? t("apk.iosSub") : t("apk.sub");
@@ -668,6 +708,7 @@
     $("main").hidden = true;
     $("setup").hidden = false;
     $("setupCancel").hidden = !cancelable;
+    updateKiosk();
     $("setupError").hidden = true;
     const save = $("setupSave");
     const fSem = $("fSemester");
@@ -1063,6 +1104,7 @@
   function startMain() {
     $("setup").hidden = true;
     $("main").hidden = false;
+    updateKiosk();
     if (deferredPrompt && !C.store.get("oshtu.installDismissed") && !inApp()) $("installBanner").hidden = false;
     if (!state.data) loadCached();
     pushToNative();
@@ -1188,6 +1230,7 @@
     applyStaticTexts();
     bind();
     applyDeepLink();
+    K.start({ onReset: resetKiosk });
     if (settings.targetId) startMain();
     else showSetup(false);
 

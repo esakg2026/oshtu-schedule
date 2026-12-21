@@ -14,7 +14,7 @@
     "web-android": "Браузер · Android", "web-ios": "Браузер · iPhone", "web-desktop": "Браузер · компьютер", "?": "Неизвестно",
   };
   const MODE = { group: "Студенты", teacher: "Преподаватели", room: "Аудитории", "?": "Ещё не выбрали" };
-  const LANG = { ru: "Русский", ky: "Кыргызча", en: "English", "?": "—" };
+  const LANG = { ru: "Русский", ky: "Кыргызча", en: "English", tr: "Türkçe", zh: "中文", ko: "한국어", "?": "—" };
   const FEATURE = {
     view_week: "Вид «Неделя»", view_day: "Вид «День»", sec_exams: "Зачёты и экзамены", sec_laz: "ЛАЗ", sec_classes: "Занятия",
     nav: "Листание дней ‹ ›", today: "Кнопка «Сегодня»", day_pick: "Выбор дня в полоске", settings: "Открыли настройки",
@@ -22,7 +22,7 @@
     notify_style: "Напоминания: стиль", notify_test: "Проверка напоминания", week_flip: "Чётная/нечётная неделя", semester: "Семестр",
     theme: "Тема", refresh: "Обновить расписание", widget_copy: "Ссылка на веб-виджет", apk_download: "Скачали APK", ios_widget: "Виджет iPhone",
     pwa_install: "Установка сайта", setup_done: "Выбрали расписание", rate_auto: "Окно отзыва (само)", rate_open: "Окно отзыва (из настроек)",
-    qr_scan: "Пришли по QR-коду", chat_open: "Открыли чат", chat_bot: "Ответ из готовой базы", chat_ai: "Ответ ИИ-помощника", chat_unknown: "Помощник не знал ответа", chat_dev: "Написали разработчику",
+    qr_scan: "Пришли по QR-коду", chat_open: "Открыли чат", chat_bot: "Ответ из готовой базы", chat_ai: "Ответ ИИ-помощника", study_open: "Открыли «Учёбу»", study_text: "Учёба: вопрос", study_image: "Учёба: картинка", study_doc: "Учёба: документ", study_voice: "Учёба: разговор", chat_unknown: "Помощник не знал ответа", chat_dev: "Написали разработчику",
   };
   const MODE_SHORT = { group: "группа", teacher: "преподаватель", room: "аудитория" };
 
@@ -142,6 +142,7 @@
       ["Средняя оценка", s.feedback_avg != null ? `${s.feedback_avg} ★` : "—", `отзывов: ${num(s.feedback_count)}`],
       ["Чаты", s.chats, `ждут ответа: ${num(s.chat_needs_reply)}`],
       ...(s.ai ? [["Вопросы к ИИ (30 дней)", s.ai.last_30d, `сегодня: ${num(s.ai.today)} · ≈ $${((s.ai.in_30d * 4 + s.ai.out_30d * 20) / 1e6).toFixed(2)} за 30 дней`]] : []),
+      ...(s.study ? [["Режим «Учёба» (30 дней)", s.study.text + s.study.image + s.study.doc + s.study.voice, `вопросы: ${num(s.study.text)} · картинки: ${num(s.study.image)} · документы: ${num(s.study.doc)} · разговоры: ${num(s.study.voice)}`]] : []),
     ];
     $("kpis").innerHTML = tiles.map(([a, b, c]) => `<div class="tile"><small>${esc(a)}</small><b>${typeof b === "number" ? num(b) : esc(b)}</b><span>${esc(c)}</span></div>`).join("");
     chart(s.daily || []);
@@ -222,6 +223,7 @@
     try {
       const s = await call("oshtu_admin_app_stats", {});
       try { s.ai = await call("oshtu_admin_ai_stats", {}); } catch { s.ai = null; }
+      try { s.study = await call("oshtu_admin_study_stats", {}); } catch { s.study = null; }
       renderOverview(s);
       if (tab === "feedback") renderFeedback(await call("oshtu_admin_feedback", {}));
       if (tab === "chats") {

@@ -1,0 +1,61 @@
+/* Новогодний стиль: включается классом html.ny (newyear.js), 15 декабря – 14 января. */
+:root.ny {
+  --bg: #e9f1fa;
+  --surface-2: #e3ecf6;
+  --text: #10233a;
+  --muted: #55687f;
+  --line: #d3dfec;
+  --accent: #c4223a;
+  --accent-2: #a3182f;
+  --accent-soft: #fbe6ea;
+  --ny-card: linear-gradient(140deg, #0f3d3a, #14284d);
+  --ny-hill: #ffffff;
+  --ny-hill-2: #d9e6f4;
+}
+@media (prefers-color-scheme: dark) {
+  :root.ny:not([data-theme="light"]) {
+    --bg: #0a1424; --surface: #12213a; --surface-2: #1a2c49; --text: #eef4fc; --muted: #93a8c4; --line: #21365a;
+    --accent: #ea5165; --accent-2: #c42f47; --accent-soft: #3d1e30;
+    --ny-card: linear-gradient(140deg, #14534c, #1b3870); --ny-hill: #16294a; --ny-hill-2: #101f3a;
+  }
+}
+:root.ny[data-theme="dark"] {
+  --bg: #0a1424; --surface: #12213a; --surface-2: #1a2c49; --text: #eef4fc; --muted: #93a8c4; --line: #21365a;
+  --accent: #ea5165; --accent-2: #c42f47; --accent-soft: #3d1e30;
+  --ny-card: linear-gradient(140deg, #14534c, #1b3870); --ny-hill: #16294a; --ny-hill-2: #101f3a;
+}
+
+/* снег и сугробы — позади карточек, чтобы не мешать читать */
+.ny-snow, .ny-hills { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; z-index: -1; }
+.ny-snow { top: 0; height: 100%; }
+.ny-hills { height: 150px; }
+.ny-hills path:first-child { fill: var(--ny-hill-2); }
+.ny-hills path:last-child { fill: var(--ny-hill); }
+
+/* гирлянда */
+.ny-garland { display: block; width: calc(100% + 32px); height: 30px; margin: 2px -16px -10px; overflow: visible; }
+.ny-garland .wire { fill: none; stroke: #2f6b52; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ny-garland .bulb { animation: nyBulb 2.4s ease-in-out infinite; }
+.ny-garland .bulb:nth-of-type(3n) { animation-delay: -0.8s; }
+.ny-garland .bulb:nth-of-type(3n + 1) { animation-delay: -1.6s; }
+@keyframes nyBulb { 50% { opacity: 0.35; } }
+
+.ny .hero-top { flex-wrap: wrap; }
+.ny-count { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+/* карточка «сейчас» — ночное небо со снежной шапкой */
+.ny .now-card:not(.calm) {
+  position: relative; background: radial-gradient(circle at 12% 78%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 46% 84%, #ffe9a8 0 1px, transparent 1.6px), radial-gradient(circle at 71% 72%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 90% 86%, #fff 0 1.2px, transparent 1.8px), var(--ny-card);
+  box-shadow: 0 10px 28px rgba(15, 45, 70, 0.28); margin-top: 20px; padding-top: 18px;
+}
+.ny .now-card:not(.calm)::before, .ny .setup-card::before {
+  content: ""; position: absolute; left: 10px; right: 10px; top: -7px; height: 17px; border-radius: 9px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 17'%3E%3Cpath fill='%23fff' d='M0 9C0 3 8 2 15 4C24 0 34 1 42 4C52 0 63 1 72 4C82 0 92 1 101 4C110 1 120 3 120 9C120 14 113 13 110 10C106 17 98 16 95 10C90 14 84 13 81 10C77 18 68 16 65 10C59 13 54 13 50 10C46 17 37 17 34 10C28 14 22 13 19 10C15 15 0 16 0 9Z'/%3E%3C/svg%3E") left top / 120px 17px repeat-x;
+}
+.ny .setup-card { position: relative; }
+.ny .sections button.active { background: #14403c; border-color: #14403c; color: #fff; }
+.ny .sheet-handle { height: 6px; background: repeating-linear-gradient(115deg, var(--accent) 0 7px, #fff 7px 14px); box-shadow: 0 0 0 1px var(--line); }
+.ny .bottom-bar { box-shadow: 0 10px 30px rgba(15, 45, 80, 0.2); }
+
+@media (prefers-reduced-motion: reduce) { .ny-snow { display: none; } }
+@media print { .ny-snow, .ny-hills, .ny-garland { display: none; } }
