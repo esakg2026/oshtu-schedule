@@ -7,9 +7,13 @@ on:
       - ".github/workflows/ios.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26 # App Store принимает только сборки Xcode 26 и новее
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -23,23 +27,64 @@ jobs:
         working-directory: build-src/ios
         run: xcodegen generate
 
-      - name: Build (unsigned)
+      - name: Build for iPhone (unsigned)
         working-directory: build-src/ios
         run: |
           set -o pipefail
-          xcodebuild -project OshtuSchedule.xcodeproj -target OshtuSchedule -configuration Release \
-            -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build 2>&1 | grep -E "error|warning: .*Schedule|BUILD|\*\*" | tail -n 150
+          xcodebuild -project OshtuSchedule.xcodeproj -scheme OshtuSchedule -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee ../device.log | grep -E "error:|warning: .*(App|Shared|Widget)/|BUILD" | tail -n 150
 
       - name: Package unsigned IPA
         working-directory: build-src/ios
         run: |
           mkdir -p Payload
-          cp -R build/Release-iphoneos/OshtuSchedule.app Payload/
-          ls Payload/OshtuSchedule.app/PlugIns
+          cp -R dd/Build/Products/Release-iphoneos/OshtuSchedule.app Payload/
+          ls Payload/OshtuSchedule.app Payload/OshtuSchedule.app/PlugIns
           zip -qry ../../OshtuSchedule-unsigned.ipa Payload
 
       - uses: actions/upload-artifact@v4
         with:
           name: OshtuSchedule-unsigned-ipa
           path: OshtuSchedule-unsigned.ipa
+
+      - name: Build for simulator
+        working-directory: build-src/ios
+        run: |
+          set -o pipefail
+          xcodebuild -project OshtuSchedule.xcodeproj -scheme OshtuSchedule -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dds CODE_SIGN_IDENTITY=- \
+            build 2>&1 | grep -E "error:|BUILD" | tail -n 60
+
+      - name: Run on simulator and take screenshots
+        working-directory: build-src/ios
+        run: |
+          mkdir -p shots
+          APP=dds/Build/Products/Debug-iphonesimulator/OshtuSchedule.app
+          ID=kg.esa.oshtu.schedule
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone 17 Pro \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          echo "device $DEV"
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          sudo systemsetup -settimezone Asia/Bishkek || true
+          xcrun simctl install "$DEV" "$APP"
+          shot() { xcrun simctl io "$DEV" screenshot "shots/$1.png"; }
+          xcrun simctl launch --console-pty "$DEV" $ID > shots/log.txt 2>&1 &
+          sleep 25; shot 1-first-run
+          xcrun simctl terminate "$DEV" $ID || true
+          xcrun simctl launch "$DEV" $ID -oshtuGroup 4423 -oshtuName "ПИ-1-23"
+          sleep 25; shot 2-main
+          xcrun simctl openurl "$DEV" oshtu://ask; sleep 8; shot 3-chat
+          xcrun simctl terminate "$DEV" $ID || true
+          xcrun simctl launch "$DEV" $ID -oshtuOffline YES
+          sleep 10; shot 4-offline
+          xcrun simctl terminate "$DEV" $ID || true
+          xcrun simctl ui "$DEV" appearance dark
+          xcrun simctl launch "$DEV" $ID; sleep 20; shot 5-dark-restart
+          xcrun simctl spawn "$DEV" log show --last 4m --predicate 'process == "OshtuSchedule"' --style compact 2>/dev/null | grep -iE "fault|crash|exception|appbound" | tail -40 >> shots/log.txt || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: build-src/ios/shots
