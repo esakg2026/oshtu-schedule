@@ -385,6 +385,10 @@
       return;
     }
     el.innerHTML = state.view === "week" ? weekHtml() : dayHtml();
+    // день каникул: сверху пометка, пары бледнее (расписание остаётся видно на будущее)
+    const hol = state.view === "day" ? holiday(state.date) : [0, 1, 2, 3, 4, 5].some((i) => holiday(C.addDays(C.mondayOf(state.date), i)));
+    el.classList.toggle("hol-day", !!hol && state.view === "day");
+    if (hol && window.OshtuHolidayNote) el.insertAdjacentHTML("afterbegin", window.OshtuHolidayNote(state.view === "week"));
     if (anim) {
       el.classList.remove("slide-l", "slide-r");
       void el.offsetWidth;
@@ -520,9 +524,12 @@
 
   const reminderTitle = (m, p) => t("rem.title", { m, n: p.n, t: p.start });
 
+  // каникулы по приказу (notice.js): напоминания о парах не нужны
+  const holiday = (d) => typeof window.OshtuHoliday === "function" && window.OshtuHoliday(d);
+
   function checkReminders() {
     const min = Number(settings.notify || 0);
-    if (!min || !state.data || inApp()) return;
+    if (!min || !state.data || inApp() || holiday(new Date())) return;
     const now = Date.now();
     const done = C.store.get(NOTIFIED_KEY, {}) || {};
     for (const { at, pair } of C.upcomingStarts(state.data, settings.weekFlip, new Date(now - 60e3), 2)) {
