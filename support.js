@@ -5,7 +5,7 @@
   "use strict";
   const C = window.Core;
   const I = window.I18N;
-  const APP_VERSION = "2.4";
+  const APP_VERSION = "2.5";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const lang = () => (I && I.lang) || "ru";
