@@ -41,7 +41,7 @@
 @keyframes nyBulb { 50% { opacity: 0.35; } }
 
 .ny .hero-top { flex-wrap: wrap; }
-.ny-count { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.ny-count { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 
 /* карточка «сейчас» — ночное небо со снежной шапкой */
 .ny .now-card:not(.calm) {

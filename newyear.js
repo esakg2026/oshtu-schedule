@@ -11,12 +11,13 @@
 
   const T = {
     ru: { set: "🎄 Новогодний стиль", on: "Включён", off: "Выключен", today: "Сегодня Новый год!", tomorrow: "Новый год завтра!", happy: "С Новым {y} годом!",
-      left: (n) => `До Нового года ${n} ${n % 10 === 1 && n % 100 !== 11 ? "день" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "дня" : "дней"}` },
-    ky: { set: "🎄 Жаңы жылдык стиль", on: "Күйүк", off: "Өчүк", tomorrow: "Эртең Жаңы жыл!", happy: "Жаңы {y}-жылыңыз менен!", left: (n) => `Жаңы жылга ${n} күн калды` },
-    en: { set: "🎄 New Year style", on: "On", off: "Off", tomorrow: "New Year is tomorrow!", happy: "Happy New Year {y}!", left: (n) => `${n} days to New Year` },
-    tr: { set: "🎄 Yılbaşı görünümü", on: "Açık", off: "Kapalı", tomorrow: "Yarın yeni yıl!", happy: "Mutlu yıllar {y}!", left: (n) => `Yeni yıla ${n} gün` },
-    zh: { set: "🎄 新年风格", on: "开启", off: "关闭", tomorrow: "明天就是新年！", happy: "{y} 新年快乐！", left: (n) => `距新年还有 ${n} 天` },
-    ko: { set: "🎄 새해 테마", on: "켜기", off: "끄기", tomorrow: "내일은 새해!", happy: "{y} 새해 복 많이 받으세요!", left: (n) => `새해까지 ${n}일` },
+      left: (n) => `До Нового года ${n} ${n % 10 === 1 && n % 100 !== 11 ? "день" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "дня" : "дней"}`,
+      cd: (d, h, m) => `До Нового года: ${d ? d + " д " : ""}${h} ч ${m} мин` },
+    ky: { set: "🎄 Жаңы жылдык стиль", on: "Күйүк", off: "Өчүк", tomorrow: "Эртең Жаңы жыл!", happy: "Жаңы {y}-жылыңыз менен!", left: (n) => `Жаңы жылга ${n} күн калды`, cd: (d, h, m) => `Жаңы жылга: ${d ? d + " к " : ""}${h} с ${m} мүн` },
+    en: { set: "🎄 New Year style", on: "On", off: "Off", tomorrow: "New Year is tomorrow!", happy: "Happy New Year {y}!", left: (n) => `${n} days to New Year`, cd: (d, h, m) => `New Year in ${d ? d + "d " : ""}${h}h ${m}m` },
+    tr: { set: "🎄 Yılbaşı görünümü", on: "Açık", off: "Kapalı", tomorrow: "Yarın yeni yıl!", happy: "Mutlu yıllar {y}!", left: (n) => `Yeni yıla ${n} gün`, cd: (d, h, m) => `Yeni yıla ${d ? d + " g " : ""}${h} sa ${m} dk` },
+    zh: { set: "🎄 新年风格", on: "开启", off: "关闭", tomorrow: "明天就是新年！", happy: "{y} 新年快乐！", left: (n) => `距新年还有 ${n} 天`, cd: (d, h, m) => `距新年 ${d ? d + "天" : ""}${h}小时${m}分` },
+    ko: { set: "🎄 새해 테마", on: "켜기", off: "끄기", tomorrow: "내일은 새해!", happy: "{y} 새해 복 많이 받으세요!", left: (n) => `새해까지 ${n}일`, cd: (d, h, m) => `새해까지 ${d ? d + "일 " : ""}${h}시간 ${m}분` },
   };
   const tr = () => T[root.lang] || T[(window.I18N && window.I18N.lang)] || T.ru;
 
@@ -78,11 +79,12 @@
   }
   const HILLS = `<svg class="ny-hills" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q120 20 260 78T600 50V150H0Z"/><path d="M0 128Q150 66 320 116T600 96V150H0Z"/></svg>`;
 
+  // обратный отсчёт до полуночи 1 января по времени телефона: дни, часы, минуты
   function countText() {
     const t = tr(), n = new Date();
     if (n.getMonth() === 0) return t.happy.replace("{y}", n.getFullYear());
-    const left = Math.round((new Date(n.getFullYear() + 1, 0, 1) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
-    return left === 1 ? t.tomorrow : t.left(left);
+    const mins = Math.max(0, Math.ceil((new Date(n.getFullYear() + 1, 0, 1) - n) / 6e4));
+    return t.cd(Math.floor(mins / 1440), Math.floor((mins % 1440) / 60), mins % 60);
   }
   function decorate() {
     document.querySelectorAll(".ny-garland, .ny-hills, .ny-count").forEach((e) => e.remove());
@@ -127,6 +129,13 @@
     }
     decorate(); label(); bars();
     new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    // минуты идут — обновляем отсчёт (в начале каждой минуты)
+    const tick = () => {
+      const c = document.querySelector(".ny-count");
+      if (c) c.textContent = countText();
+      setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+    };
+    tick();
   }
   window.NewYear = { get on() { return on; } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
