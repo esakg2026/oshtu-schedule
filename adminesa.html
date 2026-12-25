@@ -2,13 +2,17 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://oshtu-schedule.onrender.com https://pzdraaxgzphxennadrlu.supabase.co; base-uri 'none'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; manifest-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://oshtu-schedule.onrender.com https://pzdraaxgzphxennadrlu.supabase.co; base-uri 'none'; form-action 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Админ-панель · Расписание ОшТУ</title>
   <meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0f17" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Админ ОшТУ" />
+  <link rel="manifest" href="admin.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
   <style>
@@ -69,7 +73,41 @@
     .msg.user { align-self: flex-start; background: var(--surface-2); color: var(--text); border-bottom-left-radius: 6px; border-bottom-right-radius: 16px; }
     .msg.user b { color: var(--muted); }
     .msg.bot { align-self: flex-start; opacity: .8; font-style: italic; }
-    @media (max-width: 760px) { .chat-wrap { grid-template-columns: 1fr; } .threads { max-height: 40vh; } }
+    .th-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .th-head h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #thBack { display: none; }
+    .push { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .push div { flex: 1 1 200px; }
+    .push b { display: block; font-size: 15px; }
+    .push span { font-size: 13px; color: var(--muted); }
+    .chat-form input { font-size: 16px; }
+    /* ---------- телефон ---------- */
+    @media (max-width: 760px) {
+      .wrap { padding: calc(10px + env(safe-area-inset-top)) 12px calc(84px + env(safe-area-inset-bottom)); }
+      .top { flex-wrap: nowrap; margin-bottom: 10px; }
+      .top h1 { font-size: 17px; }
+      .top h1 img { width: 28px; height: 28px; }
+      #upd { display: none; }
+      .btn-sm { min-height: 42px; }
+      .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .tile { padding: 12px 13px; }
+      .tile b { font-size: 24px; }
+      .card { padding: 14px; }
+      .cols { grid-template-columns: minmax(0, 1fr); }
+      .chart { height: 180px; }
+      .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; gap: 4px; flex-wrap: nowrap;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+      .tabs button { flex: 1; min-height: 48px; padding: 8px 4px; border: 0; border-radius: 14px; background: none; }
+      .chat-wrap { grid-template-columns: minmax(0, 1fr); }
+      .threads { max-height: none; }
+      .th { padding: 12px; }
+      .thread { display: none; }
+      body.chat-open { overflow: hidden; }
+      body.chat-open .thread { display: flex; position: fixed; inset: 0; z-index: 30; margin: 0; border-radius: 0; min-height: 0; height: 100dvh; box-sizing: border-box;
+        padding: calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom)); }
+      body.chat-open .thread .chat-list { max-height: none; min-height: 0; }
+      #thBack { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -100,6 +138,11 @@
     </nav>
 
     <div id="tab-overview">
+    <div class="card push" id="pushCard" hidden>
+      <div><b id="pushTitle"></b><span id="pushText"></span></div>
+      <button class="btn btn-sm" id="pushTest" type="button" hidden>Проверить</button>
+      <button class="btn btn-primary btn-sm" id="pushBtn" type="button" hidden></button>
+    </div>
       <div class="grid" id="kpis"></div>
       <div class="card">
         <h2>Последние 30 дней</h2>
@@ -128,8 +171,11 @@
       <div class="chat-wrap">
         <div class="card threads" id="threads"></div>
         <div class="card thread">
-          <h2 id="thTitle">Выберите чат слева</h2>
-          <button id="banBtn" class="btn btn-sm" type="button" hidden></button>
+          <div class="th-head">
+            <button id="thBack" class="btn btn-sm" type="button" aria-label="Назад к списку">‹</button>
+            <h2 id="thTitle">Выберите чат</h2>
+            <button id="banBtn" class="btn btn-sm" type="button" hidden></button>
+          </div>
           <div class="chat-list" id="thList"></div>
           <form class="chat-form" id="replyForm" hidden>
             <input id="replyText" maxlength="2000" placeholder="Ответ пользователю…" autocomplete="off" />

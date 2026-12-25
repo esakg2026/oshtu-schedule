@@ -83,7 +83,7 @@
     clearInterval(timer);
     showLogin(expired ? "Сессия закончилась — войдите снова" : "");
   }
-  $("logout").onclick = () => logout(false);
+  $("logout").onclick = async () => { await forgetPush(); logout(false); };
 
   // ---------- вкладки ----------
   $("tabs").onclick = (e) => {
@@ -182,7 +182,7 @@
   }
 
   // ---------- чаты ----------
-  let threads = [];
+  let threads = [], shownDevice = null;
   function renderThreads(list) {
     threads = list;
     $("threads").innerHTML = list.length
@@ -195,9 +195,19 @@
   async function openThread(id) {
     openDevice = id;
     document.querySelectorAll(".th").forEach((x) => x.classList.toggle("on", x.dataset.id === id));
+    if (!document.body.classList.contains("chat-open") || shownDevice !== id) { // сразу показываем окно, а не пустой экран
+      if (!document.body.classList.contains("chat-open") && phone.matches) window.history.pushState({ chat: 1 }, "");
+      document.body.classList.add("chat-open");
+      $("thTitle").textContent = `Чат ${devShort(id)}`;
+      $("thList").textContent = "Загрузка…";
+      $("banBtn").hidden = $("replyForm").hidden = true;
+      shownDevice = id;
+    }
     const msgs = await call("oshtu_admin_thread", { p_device: id });
     const who = { user: "Пользователь", bot: "Помощник (бот)", admin: "Вы" };
-    $("thTitle").textContent = `Чат с пользователем ${devShort(id)}`;
+    if (openDevice !== id) return; // пока грузилось, чат закрыли или открыли другой
+    const row = threads.find((c) => c.device_id === id);
+    $("thTitle").textContent = (row && row.target) || `Чат ${devShort(id)}`;
     $("thList").innerHTML = msgs.map((m) => `<div class="msg ${who[m.sender] ? m.sender : "bot"}"><b>${m.origin === "forged" ? "⚠ Подделка: не ответ ИИ" : who[m.sender] || "—"}<small>${esc(dt(m.at))}${m.sender === "admin" ? (m.seen ? " · прочитано" : " · доставлено") : ""}</small></b><p>${esc(m.body)}</p></div>`).join("");
     $("thList").scrollTop = $("thList").scrollHeight;
     $("replyForm").hidden = false;
@@ -233,6 +243,90 @@
     }
   };
 
+  // на телефоне чат открывается на весь экран; «‹» и кнопка «Назад» телефона возвращают к списку
+  const phone = window.matchMedia("(max-width: 760px)");
+  function closeThread() {
+    document.body.classList.remove("chat-open");
+    openDevice = shownDevice = null;
+    document.querySelectorAll(".th.on").forEach((x) => x.classList.remove("on"));
+  }
+  $("thBack").onclick = () => (window.history.state && window.history.state.chat ? window.history.back() : closeThread());
+  window.addEventListener("popstate", () => { if (phone.matches && document.body.classList.contains("chat-open")) closeThread(); });
+
+  // нажали на уведомление: adminesa.html#chat=<номер устройства>
+  async function openFromHash() {
+    const m = /^#chat=([0-9a-f-]{36})$/i.exec(location.hash);
+    if (!m || !token) return;
+    window.history.replaceState(null, "", location.pathname);
+    tab = "chats";
+    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x.dataset.tab === tab));
+    for (const t of ["overview", "feedback", "chats"]) $("tab-" + t).hidden = t !== tab;
+    try {
+      const list = call("oshtu_admin_chats", {}).then(renderThreads);
+      await openThread(m[1]);
+      await list;
+      if (openDevice === m[1]) await openThread(m[1]); // теперь известны название группы и запрет
+    } catch { toast("Не удалось открыть чат"); }
+  }
+  window.addEventListener("hashchange", openFromHash);
+
+  // ---------- уведомления на телефон ----------
+  const push = (action, sub) => call("oshtu_admin_push", { p_action: action, p_sub: sub || null });
+  const keyBytes = (s) => Uint8Array.from(atob((s + "=".repeat((4 - (s.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  async function drawPush() {
+    const show = (title, text, btn, on) => {
+      $("pushCard").hidden = false;
+      $("pushTitle").textContent = title;
+      $("pushText").textContent = text;
+      $("pushBtn").hidden = !btn;
+      $("pushBtn").textContent = btn || "";
+      $("pushTest").hidden = !on;
+      $("pushBtn").className = on ? "btn btn-ghost btn-sm" : "btn btn-primary btn-sm";
+    };
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      show("🔕 Уведомления", ios ? "На iPhone: «Поделиться» → «На экран Домой», затем откройте админку с этого значка." : "Откройте админку в браузере Chrome: здесь уведомления не поддерживаются.");
+      return;
+    }
+    if (Notification.permission === "denied") { show("🔕 Уведомления запрещены", "Разрешите их для этого сайта в настройках браузера и откройте админку снова."); return; }
+    const reg = await navigator.serviceWorker.register("sw.js");
+    const sub = await reg.pushManager.getSubscription();
+    if (sub && Notification.permission === "granted") {
+      await push("add", sub.toJSON()); // на случай, если сервер забыл этот телефон
+      show("🔔 Уведомления включены", "Придут сообщения админу, попытки взлома и входы в админку.", "Выключить", true);
+    } else show("🔔 Уведомления на этот телефон", "Сообщения админу и угрозы взлома придут сразу, даже если админка закрыта.", "Включить");
+  }
+  $("pushBtn").onclick = async () => {
+    $("pushBtn").disabled = true;
+    try {
+      const reg = await navigator.serviceWorker.register("sw.js");
+      const old = await reg.pushManager.getSubscription();
+      if (old && Notification.permission === "granted") {
+        await push("remove", old.toJSON());
+        await old.unsubscribe();
+        toast("Уведомления выключены");
+      } else if ((await Notification.requestPermission()) === "granted") {
+        $("pushText").textContent = "Подключаю телефон… Первый раз это может занять до минуты.";
+        const { key } = await push("key");
+        await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(key) });
+        await push("add", sub.toJSON());
+        await push("test");
+        toast("Готово! Сейчас придёт проверочное уведомление");
+      }
+    } catch (e) { console.warn(e); toast("Не получилось включить уведомления"); }
+    $("pushBtn").disabled = false;
+    drawPush().catch(() => {});
+  };
+  $("pushTest").onclick = () => push("test").then(() => toast("Отправлено — придёт через пару секунд"), () => toast("Не получилось"));
+  async function forgetPush() { // при выходе этот телефон больше не получает уведомления
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      const sub = reg && (await reg.pushManager.getSubscription());
+      if (sub) { await push("remove", sub.toJSON()); await sub.unsubscribe(); }
+    } catch {}
+  }
+
   // ---------- загрузка ----------
   async function load(manual) {
     if (!token) return;
@@ -258,6 +352,8 @@
     $("login").hidden = true;
     $("app").hidden = false;
     load();
+    openFromHash();
+    drawPush().catch(() => {});
     clearInterval(timer);
     timer = setInterval(() => document.visibilityState === "visible" && load(), 30000);
   }

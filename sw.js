@@ -1,6 +1,6 @@
 // Service worker: приложение открывается мгновенно и работает без интернета.
 // При изменении файлов увеличь VERSION.
-const VERSION = "v27";
+const VERSION = "v28";
 const CACHE = `oshtu-shell-${VERSION}`;
 const SHELL = [
   "./",
@@ -45,9 +45,30 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Нажатие на напоминание — открыть приложение
+// Push приходит только на телефон администратора (подписка есть лишь в админке)
+self.addEventListener("push", (e) => {
+  let m = {};
+  try { m = e.data.json(); } catch {}
+  e.waitUntil(self.registration.showNotification(m.title || "Расписание ОшТУ", {
+    body: m.body || "", tag: m.tag || "admin", renotify: true, requireInteraction: !!m.urgent,
+    icon: "icon-192.png", badge: "icon-192.png", vibrate: m.urgent ? [300, 120, 300, 120, 300] : [200, 100, 200],
+    data: { url: /^adminesa\.html(#chat=[0-9a-f-]{36})?$/i.test(m.url || "") ? m.url : "adminesa.html" },
+  }));
+});
+
+// Нажатие на напоминание — открыть приложение; на уведомление админа — админку
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
+  const adminUrl = e.notification.data && e.notification.data.url;
+  if (adminUrl) {
+    e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (list) => {
+      const c = list.find((x) => new URL(x.url).pathname.endsWith("/adminesa.html"));
+      if (!c) return self.clients.openWindow(adminUrl);
+      await c.focus();
+      return c.navigate(adminUrl).catch(() => self.clients.openWindow(adminUrl));
+    }));
+    return;
+  }
   e.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
       for (const c of list) if ("focus" in c) return c.focus();
