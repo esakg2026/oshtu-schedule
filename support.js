@@ -5,7 +5,7 @@
   "use strict";
   const C = window.Core;
   const I = window.I18N;
-  const APP_VERSION = "2.9";
+  const APP_VERSION = "3.0";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const lang = () => (I && I.lang) || "ru";
@@ -331,6 +331,7 @@
       const f = local(); f.rated = true; store.set("oshtu.fb", f);
       $("rateDlg").close();
       toast(tt("thanks"));
+      loadRating(true);
     } catch {
       toast(tt("sendErr"));
     } finally {
@@ -563,6 +564,8 @@
   // кнопки в настройках
   function bindSettings() {
     const r = $("sRateBtn"), h = $("sHelpBtn");
+    const sb = $("settingsBtn");
+    if (sb) sb.addEventListener("click", () => loadRating());
     if (r) r.onclick = () => { $("settings").close(); openRate(false); };
     if (h) h.onclick = () => { $("settings").close(); openChat(); };
     relabel();
@@ -572,6 +575,30 @@
     if (g) g.textContent = tt("sGroup");
     if (r) r.textContent = tt("sRate");
     if (h) h.textContent = tt("sHelp");
+    drawRating();
+  }
+
+  // средняя оценка в настройках: два числа с сервера, без интернета — последние сохранённые
+  function drawRating() {
+    const el = $("sRating"), r = store.get("oshtu.rating");
+    if (!el) return;
+    el.hidden = !(r && r.count >= 5 && r.avg >= 1 && r.avg <= 5);
+    if (el.hidden) return;
+    const n = Number(r.count), avg = Number(r.avg).toFixed(2), l = lang();
+    const ru = n % 10 === 1 && n % 100 !== 11 ? "оценка" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "оценки" : "оценок";
+    const label = { ru: `${n} ${ru}`, ky: `${n} баа`, en: `${n} rating${n === 1 ? "" : "s"}`, tr: `${n} değerlendirme`, zh: `${n} 个评分`, ko: `평가 ${n}개` }[l] || String(n);
+    el.querySelector("b").textContent = avg;
+    el.querySelector("span").textContent = label;
+    el.setAttribute("aria-label", `${avg} / 5, ${label}`);
+  }
+  async function loadRating(force) {
+    drawRating();
+    const old = store.get("oshtu.rating");
+    if (!force && old && Date.now() - old.at < 3600e3 && Date.now() >= old.at) return;
+    try {
+      const r = await C.rpc("oshtu_rating", {});
+      if (r && r.count) { store.set("oshtu.rating", { avg: Number(r.avg), count: Number(r.count), at: Date.now() }); drawRating(); }
+    } catch {}
   }
 
   // отслеживаем нажатия по основным кнопкам (только названия функций, без содержимого)

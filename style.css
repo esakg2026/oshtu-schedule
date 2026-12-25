@@ -705,3 +705,12 @@ html.kiosk-wide .kiosk-qr-code { width: 270px; height: 270px; }
 html.kiosk-wide .bottom-bar { bottom: 18px; left: calc(50% - 170px); }
 html.kiosk .lang-grid button { font-size: 18px; gap: 10px; }
 html.kiosk .lang-grid button::before { width: 30px; height: 20px; }
+
+/* средняя оценка рядом с «Отзыв и помощь» */
+.rating-row { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.rating-row .set-label { margin: 0; }
+.rating { display: flex; align-items: baseline; gap: 5px; }
+.rating[hidden] { display: none; }
+.rating b { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.rating i { font-style: normal; font-size: 19px; color: #f5b301; }
+.rating span { font-size: 13px; color: var(--muted); margin-left: 3px; }
