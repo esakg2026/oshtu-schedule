@@ -185,10 +185,19 @@
         p_kind: mode(),
         p_id: settings.targetId,
         p_semester: semesterId(),
-        p_name: settings.targetName || null,
+        p_name: settings.nameFromLink ? null : settings.targetName || null,
         p_max_age_sec: force ? 30 : 60,
       });
       const hadData = !!state.data;
+      if (settings.nameFromLink) { // название пришло из ссылки — сверяем с настоящим из базы
+        const real = r.group_name, first = (s) => String(s || "").split(/\s+/)[0].toLowerCase();
+        if (real && (mode() === "teacher" ? first(real) !== first(settings.targetName) : real !== settings.targetName)) {
+          settings.targetName = real;
+          delete settings.targetFull;
+        }
+        delete settings.nameFromLink;
+        saveSettings();
+      }
       applyData(r, true);
       setSync(r.source === "stale" ? "stale" : "ok");
       if (!hadData) state.date = defaultDate();
@@ -1211,10 +1220,10 @@
   function applyDeepLink() {
     try {
       const p = new URLSearchParams(location.search);
-      const k = p.get("k"), id = Number(p.get("g")), name = (p.get("n") || "").trim().slice(0, 80);
+      const k = p.get("k"), id = Number(p.get("g")), name = (p.get("n") || "").replace(/[^\p{L}\p{N} ().,/№"«»'’*+:–-]/gu, "").trim().slice(0, 80); // ссылке не верим: только обычные знаки
       if (!["group", "teacher", "room"].includes(k) || !(id > 0) || !name) return;
       if (settings.mode !== k || settings.targetId !== id) {
-        const target = { mode: k, targetId: id, targetName: name };
+        const target = { mode: k, targetId: id, targetName: name, nameFromLink: true };
         if (k === "teacher") {
           const parts = name.split(/\s+/);
           target.targetFull = name;

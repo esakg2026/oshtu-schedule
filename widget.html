@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q0AVpK7yBoPc1atu0uTZjzSHE8C8wgLM/FYj/qD2W94='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://oshtu-schedule.onrender.com https://pzdraaxgzphxennadrlu.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Пары сегодня</title>
   <meta name="robots" content="noindex, follow" />
@@ -60,11 +61,11 @@
       const saved = C.store.get("oshtu.settings", {}) || {};
       const kind = ["group", "teacher", "room"].includes(p.get("k")) ? p.get("k") : p.get("g") ? "group" : saved.mode || "group";
       const group = Number(p.get("g")) || saved.targetId || saved.groupId;
-      const name = p.get("n") || saved.targetName || saved.groupName || "";
+      let name = (p.get("n") || "").replace(/[^\p{L}\p{N} ().,/№"«»'’*+:–-]/gu, "").trim().slice(0, 80) || saved.targetName || saved.groupName || "";
       const semParam = p.get("s") || (saved.semester && saved.semester !== "auto" ? saved.semester : null);
       const semester = semParam ? Number(semParam) : C.autoSemester();
       const flip = p.has("f") ? p.get("f") === "1" : !!saved.weekFlip;
-      if (p.get("theme")) document.documentElement.dataset.theme = p.get("theme");
+      if (["light", "dark"].includes(p.get("theme"))) document.documentElement.dataset.theme = p.get("theme");
       const key = `oshtu.tt.${kind}.${group}.${semester}`;
       const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
       let data = C.store.get(key);
@@ -123,7 +124,8 @@
       async function refresh() {
         if (!group) return render();
         try {
-          const r = await C.rpc("oshtu_timetable", { p_kind: kind, p_id: group, p_semester: semester, p_name: name || null, p_max_age_sec: 300 });
+          const r = await C.rpc("oshtu_timetable", { p_kind: kind, p_id: group, p_semester: semester, p_name: p.get("n") ? null : name || null, p_max_age_sec: 300 });
+          if (p.get("n") && r.group_name) name = r.group_name; // настоящее название, а не из ссылки
           data = { ...r, kind, savedAt: Date.now() };
           C.store.set(key, data);
         } catch (e) {

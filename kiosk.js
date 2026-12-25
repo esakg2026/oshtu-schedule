@@ -14,7 +14,10 @@
   let forced = null;
   try {
     const q = new URLSearchParams(location.search).get("kiosk");
-    if (q === "1" || q === "0") localStorage.setItem(KEY, q);
+    // по чужой ссылке телефон не должен застрять в режиме терминала
+    const isPhone = /android|iphone|ipod|mobile/i.test(navigator.userAgent) && Math.min(screen.width, screen.height) < 600;
+    if (isPhone) localStorage.removeItem(KEY);
+    else if (q === "1" || q === "0") localStorage.setItem(KEY, q);
     forced = localStorage.getItem(KEY);
   } catch {}
   const ua = navigator.userAgent;
