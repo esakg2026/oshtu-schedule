@@ -5,7 +5,7 @@
   "use strict";
   const C = window.Core;
   const I = window.I18N;
-  const APP_VERSION = "2.5";
+  const APP_VERSION = "2.6";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const lang = () => (I && I.lang) || "ru";
@@ -339,7 +339,7 @@
   }
 
   // ---------- чат помощи ----------
-  let toDev = false, pollT = null, history = [];
+  let toDev = false, pollT = null, history = [], waiting = false;
   function fmtTime(ts) {
     const d = new Date(ts);
     return isNaN(d) ? "" : `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
@@ -372,7 +372,7 @@
   async function loadChat() {
     try {
       const r = await C.rpc("oshtu_chat_get", { p_device: deviceId() });
-      if (Array.isArray(r)) {
+      if (Array.isArray(r) && !waiting) { // пока ждём ответ, историю не подменяем
         history = r;
         drawChat();
         setUnread(0);
@@ -438,12 +438,9 @@
   }
 
   async function askAI(text) {
-    // последние сообщения до текущего вопроса (в конце history уже лежат сам вопрос и «…»)
-    const past = history.slice(-10, -2).filter((m) => m.body !== "…").map((m) => ({ role: m.sender === "user" ? "user" : "assistant", text: m.body }));
-    const n = new Date();
+    // историю и дату сервер берёт сам: браузеру в этом не доверяем
     const body = JSON.stringify({
-      device: deviceId(), lang: lang(), question: text, history: past, schedule: scheduleContext(),
-      today: `${n.getDate()}.${n.getMonth() + 1}.${n.getFullYear()}`,
+      device: deviceId(), lang: lang(), question: text, schedule: scheduleContext(),
     });
     const key = (window.APP_CONFIG || {}).SUPABASE_KEY;
     for (const base of aiBases()) {
@@ -482,14 +479,14 @@
 
   async function sendChat(text) {
     text = String(text || "").trim();
-    if (!text) return;
+    if (!text || waiting) return;
     if (!navigator.onLine) { toast(tt("offline")); return; }
     if (!toDev && !aiConsent()) return;
     const now = new Date().toISOString();
     history.push({ sender: "user", body: text, at: now });
     $("chatInput").value = "";
 
-    let answer = null;
+    let answer = null, saved = false;
     if (toDev) {
       history.push({ sender: "bot", body: tt("devSent"), at: now });
       drawChat();
@@ -498,7 +495,10 @@
       history.push(typing);
       drawChat();
       $("chatForm").querySelector("button").disabled = true;
-      const r = await askAI(text);
+      waiting = true;
+      let r = null;
+      try { r = await askAI(text); } finally { waiting = false; }
+      saved = !!(r && r.saved); // вопрос и ответ уже записал сервер
       $("chatForm").querySelector("button").disabled = false;
       const aiText = r && typeof r.answer === "string" && r.answer.trim() ? r.answer.trim() : null;
       answer = aiText || botAnswer(text);
@@ -508,6 +508,7 @@
       act(r && r.ai ? "chat_ai" : answer ? "chat_bot" : "chat_unknown");
     }
     if (toDev) act("chat_dev");
+    if (saved) return;
     try {
       await C.rpc("oshtu_chat_send", { p_device: deviceId(), p_text: text, p_bot: answer, p_to_admin: toDev });
     } catch {

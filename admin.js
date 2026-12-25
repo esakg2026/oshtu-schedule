@@ -1,6 +1,8 @@
 // Админ-панель «Расписание ОшТУ»: вход (общий с «Аналитикой ОшТУ»), статистика, отзывы, чаты.
 (function () {
   "use strict";
+  // админку нельзя встраивать в чужую страницу (защита от подмены кликов)
+  if (window.top !== window.self) { document.documentElement.textContent = ""; return; }
   const C = window.Core;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -194,7 +196,7 @@
     const msgs = await call("oshtu_admin_thread", { p_device: id });
     const who = { user: "Пользователь", bot: "Помощник (бот)", admin: "Вы" };
     $("thTitle").textContent = `Чат с пользователем ${devShort(id)}`;
-    $("thList").innerHTML = msgs.map((m) => `<div class="msg ${m.sender}"><b>${who[m.sender]}<small>${esc(dt(m.at))}${m.sender === "admin" ? (m.seen ? " · прочитано" : " · доставлено") : ""}</small></b><p>${esc(m.body)}</p></div>`).join("");
+    $("thList").innerHTML = msgs.map((m) => `<div class="msg ${who[m.sender] ? m.sender : "bot"}"><b>${m.origin === "forged" ? "⚠ Подделка: не ответ ИИ" : who[m.sender] || "—"}<small>${esc(dt(m.at))}${m.sender === "admin" ? (m.seen ? " · прочитано" : " · доставлено") : ""}</small></b><p>${esc(m.body)}</p></div>`).join("");
     $("thList").scrollTop = $("thList").scrollHeight;
     $("replyForm").hidden = false;
   }
