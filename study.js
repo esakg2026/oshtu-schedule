@@ -197,6 +197,13 @@
     else drawVoice();
     document.querySelectorAll(".ai-tabs").forEach((el) => el.querySelectorAll("button").forEach((b, i) => { b.textContent = t.tabs[i]; }));
   }
+  const banned = () => ({
+    ru: "ИИ-чат на этом устройстве закрыт из-за повторных попыток взлома. Расписание работает как обычно.",
+    ky: "Кайталанган бузуп кирүү аракеттеринен улам бул түзмөктө ИИ-чат жабылды. Жадыбал мурдагыдай иштейт.",
+    tr: "Tekrarlanan saldırı girişimleri nedeniyle bu cihazda yapay zekâ sohbeti kapatıldı. Program çalışmaya devam ediyor.",
+    zh: "由于多次入侵尝试，此设备上的 AI 聊天已关闭。课表照常使用。",
+    ko: "반복된 해킹 시도로 이 기기의 AI 채팅이 차단되었어요. 시간표는 그대로 쓸 수 있어요.",
+  }[lang()] || "The AI chat is closed on this device after repeated hacking attempts. The timetable still works.");
   async function send() {
     const text = $("studyInput").value.trim(), t = tt(), k = kind;
     if (!text || busy) return;
@@ -213,7 +220,7 @@
     if (r.text && k === "doc") log.push({ role: "assistant", text: (r.text.match(/^#\s+(.+)$/m) || [0, text])[1].replace(/\*\*/g, ""), doc: r.text });
     else if (r.text) log.push({ role: "assistant", text: r.text });
     else if (r.image && /^image\/(png|jpeg|webp)$/.test(r.mime)) log.push({ role: "assistant", text, image: `data:${r.mime};base64,${r.image}` });
-    else log.push({ role: "assistant", text: t.err[r.error] || t.err.server, err: true });
+    else log.push({ role: "assistant", text: r.reason === "banned" ? banned() : t.err[r.error] || t.err.server, err: true });
     $("studyLeft").textContent = r.left != null ? t.left.replace("{n}", r.left) : "";
     busy = false;
     draw();
@@ -251,7 +258,7 @@
     if (call1 !== c) return release(c);
     const r = await call({ kind: "voice", voice: store.get("oshtu.voice", "warm") });
     if (call1 !== c) return release(c);
-    if (!r.token) return fail(t.err[r.error] || t.err.server);
+    if (!r.token) return fail(r.reason === "banned" ? banned() : t.err[r.error] || t.err.server);
     window.Support.act("study_voice");
 
     c.meter = c.ctx.createAnalyser();

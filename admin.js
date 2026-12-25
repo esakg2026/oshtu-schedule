@@ -182,12 +182,14 @@
   }
 
   // ---------- чаты ----------
+  let threads = [];
   function renderThreads(list) {
+    threads = list;
     $("threads").innerHTML = list.length
       ? list.map((c) => `<div class="th${c.device_id === openDevice ? " on" : ""}" data-id="${esc(c.device_id)}">
           <div class="t1"><span>${c.unread || c.needs_reply ? '<i class="dot"></i>' : ""}${esc(c.target || devShort(c.device_id))}</span><small class="muted">${esc(dt(c.last_at))}</small></div>
           <div class="t2">${c.last_sender === "admin" ? "Вы: " : c.last_sender === "bot" ? "Помощник: " : ""}${esc(c.last_body)}</div>
-          <div class="t2">${esc(PLATFORM[c.platform] || c.platform || "")} · ${esc(LANG[c.lang] || "")}${c.needs_reply ? " · <b style='color:#ef4444'>ждёт ответа</b>" : ""}</div></div>`).join("")
+          <div class="t2">${esc(PLATFORM[c.platform] || c.platform || "")} · ${esc(LANG[c.lang] || "")}${c.needs_reply ? " · <b style='color:#ef4444'>ждёт ответа</b>" : ""}${c.banned ? " · <b style='color:#ef4444'>⛔ ИИ закрыт</b>" : Number(c.strikes) ? ` · <b style='color:#f59e0b'>⚠ ${num(c.strikes)} из 3</b>` : ""}</div></div>`).join("")
       : `<p class="muted" style="padding:8px">Сообщений пока нет. Пользователи пишут из ⚙ → «Помощь и чат».</p>`;
   }
   async function openThread(id) {
@@ -199,6 +201,18 @@
     $("thList").innerHTML = msgs.map((m) => `<div class="msg ${who[m.sender] ? m.sender : "bot"}"><b>${m.origin === "forged" ? "⚠ Подделка: не ответ ИИ" : who[m.sender] || "—"}<small>${esc(dt(m.at))}${m.sender === "admin" ? (m.seen ? " · прочитано" : " · доставлено") : ""}</small></b><p>${esc(m.body)}</p></div>`).join("");
     $("thList").scrollTop = $("thList").scrollHeight;
     $("replyForm").hidden = false;
+    const info = threads.find((c) => c.device_id === id) || {};
+    const b = $("banBtn");
+    b.hidden = false;
+    b.textContent = info.banned ? "Открыть ИИ-чат" : "Закрыть ИИ-чат";
+    b.onclick = async () => {
+      if (!window.confirm(info.banned ? "Снять запрет и обнулить предупреждения?" : "Закрыть ИИ-чат этому пользователю? Расписание у него останется.")) return;
+      try {
+        await call("oshtu_admin_ai_ban", { p_device: id, p_ban: !info.banned });
+        await load();
+        toast(info.banned ? "ИИ-чат снова открыт" : "ИИ-чат закрыт");
+      } catch { toast("Не получилось"); }
+    };
   }
   $("threads").onclick = (e) => {
     const t = e.target.closest(".th");
